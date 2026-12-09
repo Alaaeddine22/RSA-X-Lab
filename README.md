@@ -2,6 +2,49 @@
 
 **Advanced RSA Cryptanalysis & Weak Key Analysis**
 
-Laboratoire pédagogique francophone consacré à la génération RSA, au contrôle des clés synthétiques et à la mesure expérimentale.
+*Break the weakness, not the algorithm.*
+
+Laboratoire francophone consacré à la génération RSA, aux anomalies des clés synthétiques et à la mesure expérimentale. L’application présente sept vues, du générateur aux rapports. La méthodologie décrit les opérations et les unités de mesure.
 
 Alaaeddine Khassali · Reda Chouikh · Mohamed Wadi
+
+## Démarrer sous PowerShell
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app/Home.py
+```
+
+Ouvrir [RSA-X-Lab](http://localhost:8501).
+
+## Démarrer avec Docker
+
+```powershell
+docker compose config
+docker compose up --build -d
+docker compose ps
+```
+
+Les ports sont publiés sur la boucle locale. La variable `RSA_X_LAB_PORT` permet de changer le port hôte Compose.
+
+## Reproduire l’expérience
+
+Depuis la racine, utiliser [la méthodologie](docs/methodology.md) et [le notebook](notebooks/experimental_analysis.ipynb).
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m scripts.generate_dataset --seed 314159
+.\.venv\Scripts\python.exe -m scripts.run_benchmark --trials 10 --seed 314159 --budget-ms 250
+.\.venv\Scripts\python.exe -m scripts.prepare_report
+.\.venv\Scripts\python.exe -m scripts.validate_project
+```
+
+## Livrables
+
+- [Guide utilisateur](docs/user_guide.md), [architecture](docs/architecture.md), [contrats](docs/interface_contract.md) et [limites de sécurité](docs/security.md).
+- [Observations](data/results/benchmark.csv), [statistiques](data/results/summary.csv) et [métadonnées](data/results/metadata.json).
+- [Rapport LaTeX](docs/report/main.tex), [présentation Beamer](docs/report/presentation.tex) et [script de démonstration](docs/demo_video.md).
+- [État du projet et preuves de recette](docs/PROJECT_STATUS.md).
+
+Le périmètre livré inclut un audit de facteurs détenus à la génération et un défi de chiffrement modulaire. Les méthodes de cryptanalyse sont présentées sous forme d’exemples annotés. La récupération automatisée de clés privées depuis des paramètres publics ne fait pas partie du produit.
