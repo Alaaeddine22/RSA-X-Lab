@@ -35,7 +35,7 @@ Depuis la racine, utiliser [la méthodologie](docs/methodology.md) et [le notebo
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -m scripts.generate_dataset --seed 314159
-.\.venv\Scripts\python.exe -m scripts.run_benchmark --trials 10 --seed 314159 --budget-ms 250
+.\.venv\Scripts\python.exe -m scripts.run_benchmark --trials 10 --seed 314159 --budget-ms 250 --output .venv/reproduction
 .\.venv\Scripts\python.exe -m scripts.prepare_report
 .\.venv\Scripts\python.exe -m scripts.validate_project
 ```
@@ -48,3 +48,14 @@ Depuis la racine, utiliser [la méthodologie](docs/methodology.md) et [le notebo
 - [État du projet et preuves de recette](docs/PROJECT_STATUS.md).
 
 Le Sprint 5 vérifie des exemples fixes de division, de Fermat et de PGCD, ainsi qu’un vecteur RSA aux paramètres connus. Les mesures distinguent la génération, l’audit des paramètres, le chiffrement, le déchiffrement et l’aller-retour. Le budget est évalué après chaque opération. La factorisation automatisée, la récupération de clés à partir de paramètres publics et le défi de récupération restent bloqués. Le défi de chiffrement modulaire est disponible. [Recette du Sprint 5](docs/sprint_5.md)
+
+## Sprint 6
+
+L’interface exécute six scénarios arithmétiques sur des opérandes publiés et propose quatre questions corrigées. Les 940 lignes historiques sont préservées. Les nouvelles mesures arithmétiques sont accessibles séparément. Le délai du processus arrête les calculs disponibles et le plafond limite les étapes.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.run_demonstrations --trials 10 --deadline-ms 3000 --iteration-limit 16
+.\.venv\Scripts\python.exe -m scripts.run_benchmark --deadline-ms 30000 --output .venv/reproduction
+```
+
+[L’audit final](docs/FINAL_AUDIT.md) et [la recette des 18 critères](docs/ACCEPTANCE_REPORT.md) détaillent les preuves et les objectifs ouverts.

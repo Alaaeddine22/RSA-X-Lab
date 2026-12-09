@@ -25,6 +25,9 @@ def main() -> None:
     observations = read_rows("benchmark.csv")
     group_stats = read_rows("summary.csv")
     metadata = json.loads((RESULTS / "metadata.json").read_text(encoding="utf-8"))
+    demo_stats = (
+        read_rows("demonstrations.csv") if (RESULTS / "demonstrations.csv").is_file() else []
+    )
     successful = sum(row["success"] == "True" for row in observations)
     timeouts = sum(row["timeout"] == "True" for row in observations)
     rows = []
@@ -58,9 +61,32 @@ def main() -> None:
                 [rf"\addplot+ coordinates {{{coordinates}}};", rf"\addlegendentry{{{label}}}"]
             )
 
+    demo_rows = []
+    for scenario, label in (
+        ("DIVISION", "Divisions de 221"),
+        ("FERMAT_NEAR", "Fermat, distance 4"),
+        ("FERMAT_WIDE", "Fermat, distance 12"),
+        ("EUCLID_SHARED", "Euclide, facteur commun"),
+        ("EUCLID_COPRIME", "Euclide, paire copremière"),
+        ("RSA_VECTOR", "Vecteur RSA"),
+    ):
+        completed = [
+            row
+            for row in demo_stats
+            if row["experiment_id"].rsplit("-", 1)[0] == scenario and row["success"] == "True"
+        ]
+        if completed:
+            med_us = median(int(row["elapsed_ns"]) for row in completed) / 1000
+            steps = median(int(row["iterations"]) for row in completed)
+            demo_rows.append(f"{label} & {len(completed)} & {steps:g} & {med_us:.3f} " + r"\\")
+
     text = "\n".join(
         [
             f"\\newcommand{{\\MeasureCount}}{{{len(observations)}}}",
+            f"\\newcommand{{\\DemoCount}}{{{len(demo_stats)}}}",
+            "\\newcommand{\\DemoRows}{%",
+            *demo_rows,
+            "}",
             f"\\newcommand{{\\ValidatedCount}}{{{successful}}}",
             f"\\newcommand{{\\BudgetCount}}{{{timeouts}}}",
             f"\\newcommand{{\\CryptanalysisCount}}{{{metadata.get('cryptanalysis_runs', 0)}}}",

@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-09T20:47:30.493536+00:00",
+  "source": "pytest JUnit XML, coverage JSON et docs/ACCEPTANCE_REPORT.md",
+  "tests": 87,
+  "passed": 87,
+  "failures": 0,
+  "skipped": 0,
+  "coverage_percent": 95.45,
+  "acceptance": {
+    "PASS": 12,
+    "BLOCKED": 6
+  }
+}
