@@ -1,5 +1,7 @@
 """Libellés, lecture des résultats et téléchargements Streamlit."""
 
+import json
+
 import pandas as pd
 import streamlit as st
 
@@ -22,12 +24,19 @@ OPERATIONS = {
 }
 
 
-def get_results() -> pd.DataFrame:
-    path = RESULTS / "benchmark.json"
+def get_results(filename: str = "benchmark.json") -> pd.DataFrame:
+    path = RESULTS / filename
     try:
         return pd.read_json(path, orient="records", dtype={"prime_distance": "Int64"})
     except (FileNotFoundError, ValueError):
         return pd.DataFrame()
+
+
+def get_validation() -> dict:
+    try:
+        return json.loads((RESULTS / "validation.json").read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        return {}
 
 
 def display_table(data: pd.DataFrame) -> None:

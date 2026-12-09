@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from app.components.shared import display_table, get_results
+from app.components.shared import display_table, get_results, get_validation
 
 
 def render_home() -> None:
@@ -22,6 +22,20 @@ def render_home() -> None:
     operations.metric("Opérations mesurées", data["operation"].nunique() if not data.empty else 0)
     observations.metric("Mesures enregistrées", len(data))
     success.metric("Validées dans le budget", f"{data['success'].mean():.1%}" if len(data) else "—")
+    from_demo = get_results("demonstrations.json")
+    validation = get_validation()
+    acceptance = validation.get("acceptance", {})
+    tests, experiments, passed, blocked = st.columns(4)
+    tests.metric("Tests exécutés", validation.get("tests", "—"))
+    experiments.metric(
+        "Expériences enregistrées",
+        (data["experiment_id"].nunique() if not data.empty else 0) + len(from_demo),
+        help="Lots historiques plus exécutions des démonstrations mathématiques.",
+    )
+    passed.metric("Critères validés", acceptance.get("PASS", "—"))
+    blocked.metric("Critères bloqués", acceptance.get("BLOCKED", "—"))
+    if validation:
+        st.caption("Tests et critères issus de la dernière recette locale publiée.")
     st.subheader("Dernières mesures")
     if data.empty:
         st.info("Le jeu de mesures public est absent. Générez-le avec le script de benchmark.")

@@ -3,6 +3,7 @@
 import streamlit as st
 
 from app.components.charts import build_charts
+from app.components.lesson_results import render_lesson_results
 from app.components.shared import OPERATIONS, SCENARIOS, display_table, downloads, get_results
 
 st.title("Mesures")
@@ -17,6 +18,7 @@ st.info(
 data = get_results()
 if data.empty:
     st.info("Générez les résultats publics avec le script de benchmark.")
+    render_lesson_results()
     st.stop()
 filters = st.columns(3)
 scenarios = sorted(data["scenario"].unique())
@@ -36,12 +38,14 @@ filtered = data.loc[
 ]
 if filtered.empty:
     st.info("Aucune mesure ne correspond à ces filtres.")
-    st.stop()
-trace, table = st.tabs(["Graphiques", "Données"])
-with trace:
-    charts = build_charts(filtered)
-    label = st.selectbox("Graphique", tuple(charts))
-    st.plotly_chart(charts[label], theme=None)
-with table:
-    display_table(filtered)
-    downloads(filtered, "rsa-x-lab-mesures")
+else:
+    trace, table = st.tabs(["Graphiques", "Données"])
+    with trace:
+        charts = build_charts(filtered)
+        label = st.selectbox("Graphique", tuple(charts))
+        st.plotly_chart(charts[label], theme=None)
+    with table:
+        display_table(filtered)
+        downloads(filtered, "rsa-x-lab-mesures")
+
+render_lesson_results()

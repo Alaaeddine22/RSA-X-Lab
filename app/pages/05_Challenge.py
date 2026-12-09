@@ -2,6 +2,7 @@
 
 import streamlit as st
 
+from app.components.exercises import render_exercises
 from src.challenge.generator import new_challenge
 from src.challenge.validator import validate_answer
 from src.rsa.keygen import GenerationLimit
@@ -18,6 +19,7 @@ if st.button("Nouveau défi", type="primary"):
     except GenerationLimit as error:
         st.error(str(error))
 if "challenge" not in st.session_state:
+    render_exercises()
     st.stop()
 challenge = st.session_state["challenge"]
 st.code(
@@ -37,3 +39,5 @@ if st.button("Révéler le résultat"):
     st.session_state["challenge_revealed"] = True
 if st.session_state.get("challenge_revealed"):
     st.code(f"C = {challenge.expected_ciphertext}", language=None)
+
+render_exercises()

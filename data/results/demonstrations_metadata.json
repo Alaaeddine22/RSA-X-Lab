@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-09T20:45:12.898065+00:00",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "processor": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+  "python": "3.12.10",
+  "clock": "time.perf_counter_ns",
+  "trials_per_example": 10,
+  "deadline_ms": 3000,
+  "iteration_limit": 16,
+  "observations": 60,
+  "completed_and_valid": 60
+}

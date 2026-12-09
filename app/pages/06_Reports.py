@@ -32,6 +32,11 @@ else:
         "Télécharger le graphique interactif", chart.to_html(), "duree-mediane.html", "text/html"
     )
 
+demonstrations = get_results("demonstrations.json")
+if not demonstrations.empty:
+    st.subheader("Démonstrations mathématiques")
+    downloads(demonstrations, "rsa-x-lab-demonstrations")
+
 st.subheader("Recommandations")
 st.markdown("""
 - Confier la génération des clés et le remplissage à une bibliothèque cryptographique reconnue.
