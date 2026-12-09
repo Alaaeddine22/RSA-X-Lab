@@ -1,0 +1,35 @@
+[data-testid="stMainBlockContainer"] {
+    max-width: 1350px;
+    padding-top: 3.2rem;
+    padding-bottom: 4rem;
+}
+[data-testid="stSidebar"] { border-right: 1px solid #273449; }
+[data-testid="stMetric"] {
+    padding: 1rem 1.25rem;
+    background: #111827;
+    border: 1px solid #25334a;
+    border-radius: 0.8rem;
+}
+[data-testid="stMetricValue"] { color: #86efac; }
+.lab-hero {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 100% 5%, #174153 0%, #132233 42%, #101a2b 79%);
+    border: 1px solid #2a455a;
+    border-radius: 1rem;
+    padding: clamp(1.25rem, 4vw, 3rem);
+    margin-bottom: 1.2rem;
+}
+.lab-hero h1 {
+    margin: 0;
+    padding: 0;
+    color: #f8fafc;
+    line-height: 1.05;
+    letter-spacing: -0.06em;
+    font-size: clamp(2.5rem, 7vw, 5.25rem);
+}
+.lab-hero p { max-width: 42rem; color: #d5e4f0; margin: 0.7rem 0 0; }
+.lab-hero .lab-subtitle { color: #7dd3fc; font-size: clamp(1rem, 3vw, 1.3rem); }
+@media (max-width: 640px) {
+    [data-testid="stMainBlockContainer"] { padding-top: 2.3rem; }
+}
