@@ -6,7 +6,7 @@ from plotly.graph_objects import Figure
 
 from app.components.shared import OPERATIONS, SCENARIOS
 
-COLORS = ["#22C55E", "#38BDF8", "#F59E0B", "#C4B5FD"]
+COLORS = ["#22C55E", "#38BDF8", "#F59E0B", "#C4B5FD", "#F472B6"]
 LABELS = {
     "ms": "Durée (ms)",
     "modulus_bits": "Taille du module (bits)",

@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from app.components.shared import OPERATIONS, display_table, get_results
+from app.components.shared import display_table, get_results
 
 
 def render_home() -> None:
@@ -14,9 +14,12 @@ def render_home() -> None:
           sur des expériences synthétiques.</p>
         </section>
         """)
+    st.caption(
+        "Synthèse des expériences automatisées · génération, audit, chiffrement et déchiffrement."
+    )
     data = get_results()
     operations, observations, success = st.columns(3)
-    operations.metric("Opérations mesurées", len(OPERATIONS))
+    operations.metric("Opérations mesurées", data["operation"].nunique() if not data.empty else 0)
     observations.metric("Mesures enregistrées", len(data))
     success.metric("Validées dans le budget", f"{data['success'].mean():.1%}" if len(data) else "—")
     st.subheader("Dernières mesures")

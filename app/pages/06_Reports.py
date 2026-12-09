@@ -7,6 +7,10 @@ from app.components.shared import display_table, downloads, get_results
 from src.config import RESULTS
 
 st.title("Rapports")
+st.caption("Restitution des expériences automatisées · observations, protocole et graphique.")
+st.info(
+    "Expériences de cryptanalyse indisponibles. Les exports portent sur les opérations mesurées."
+)
 data = get_results()
 if data.empty:
     st.info("Le jeu public de mesures est absent.")

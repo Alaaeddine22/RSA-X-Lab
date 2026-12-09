@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-09T16:32:15.416545+00:00",
+  "utc": "2026-12-09T16:57:52.511035+00:00",
   "platform": "Windows-10-10.0.19045-SP0",
   "processor": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
   "logical_cpus": 8,
@@ -26,5 +26,15 @@
     64
   ],
   "generation_attempt_limit": 512,
-  "observations": 560
+  "observations": 940,
+  "operations_observed": [
+    "DECRYPTION",
+    "ENCRYPTION",
+    "KEY_GENERATION",
+    "LOCAL_AUDIT",
+    "ROUND_TRIP"
+  ],
+  "crypto_timing": "split_and_round_trip",
+  "budget_semantics": "checked_after_completion",
+  "cryptanalysis_runs": 0
 }

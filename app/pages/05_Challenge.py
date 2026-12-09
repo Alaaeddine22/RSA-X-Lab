@@ -7,6 +7,8 @@ from src.challenge.validator import validate_answer
 from src.rsa.keygen import GenerationLimit
 
 st.title("Défi RSA")
+st.caption("Démonstration pédagogique · exercice modulaire généré et corrigé automatiquement.")
+st.info("Le défi de récupération d’une clé privée est indisponible.")
 st.write("Calculez le chiffré entier à partir du message et de la clé publique.")
 if st.button("Nouveau défi", type="primary"):
     try:

@@ -9,6 +9,7 @@ COPY src/ src/
 COPY app/ app/
 COPY .streamlit/ .streamlit/
 COPY data/results/ data/results/
+COPY data/test_vectors/rsa.json data/test_vectors/rsa.json
 USER 10001
 EXPOSE 8501
 HEALTHCHECK --interval=10s --timeout=3s --start-period=15s \

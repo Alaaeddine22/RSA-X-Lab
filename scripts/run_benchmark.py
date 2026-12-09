@@ -25,7 +25,7 @@ def main() -> None:
     args = parser.parse_args()
     config = ExperimentConfig(args.trials, args.seed, not args.sans_reference, args.budget_ms)
     try:
-        rows = run_benchmark(config)
+        rows = run_benchmark(config, split_crypto=True)
     except ValueError as error:
         parser.error(str(error))
     records = [asdict(row) for row in rows]
@@ -44,6 +44,10 @@ def main() -> None:
         "toy_bits": TOY_BITS,
         "generation_attempt_limit": MAX_GENERATION_ATTEMPTS,
         "observations": len(rows),
+        "operations_observed": sorted({row.operation.value for row in rows}),
+        "crypto_timing": "split_and_round_trip",
+        "budget_semantics": "checked_after_completion",
+        "cryptanalysis_runs": 0,
     }
     write_text(args.output / "benchmark.csv", csv_text(records, BENCHMARK_COLUMNS))
     write_text(args.output / "benchmark.json", json_text(records))

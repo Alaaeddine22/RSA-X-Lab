@@ -3,11 +3,12 @@
 import streamlit as st
 
 from app.components.shared import SCENARIOS
+from src.education import division_example, fermat_example, gcd_examples
 from src.models import Scenario
 from src.rsa.validation import audit_generated
 
 st.title("Audit des clés")
-st.write("Contrôlez les facteurs déjà détenus par le générateur du laboratoire.")
+st.caption("Expérience automatisée · audit des facteurs détenus par le générateur du laboratoire.")
 if "generated" in st.session_state:
     scenario, keys = st.session_state["generated"]
     if scenario is Scenario.SECURE_REFERENCE:
@@ -32,18 +33,24 @@ else:
     st.info("Générez d’abord une clé pédagogique.")
     st.page_link("pages/01_RSA_Generator.py", label="Ouvrir le générateur")
 
-st.subheader("Pourquoi contrôler les facteurs ?")
+st.subheader("Démonstrations pédagogiques")
+st.caption("Exemples fixes avec des facteurs publiés et un nombre d’opérations prédéfini.")
+st.info(
+    "La factorisation automatisée de modules et la récupération de clé privée sont indisponibles."
+)
+
 with st.expander("Taille du module · division d’essai"):
-    st.write(
-        "La division d’essai illustre la recherche de petits diviseurs. Un module trop court "
-        "réduit le travail nécessaire pour étudier ses facteurs."
-    )
+    st.write("Vérification des divisions par trois diviseurs candidats annoncés.")
+    for n, divisor, quotient, remainder in division_example():
+        st.latex(rf"{n}={divisor}\cdot{quotient}+{remainder}")
+    st.caption("Les deux égalités à reste nul vérifient les diviseurs donnés.")
 with st.expander("Facteurs proches · identité de Fermat"):
-    st.latex(r"221=13\cdot17=15^2-2^2")
+    n, a, b = fermat_example()
     st.write(
-        "Dans cet exemple annoté, la proximité des facteurs 13 et 17 donne une petite "
-        "différence entre un carré et le module."
+        "À partir des facteurs déjà connus 13 et 17, on calcule leur moyenne et leur demi-différence."
     )
+    st.latex(rf"{n}=13\cdot17={a}^2-{b}^2")
 with st.expander("Facteur réutilisé · PGCD"):
-    st.latex(r"143=11\cdot13,\quad 187=11\cdot17,\quad \mathrm{PGCD}(143,187)=11")
-    st.write("Les deux produits illustrent le risque créé par la réutilisation d’un facteur.")
+    for left, right, common in gcd_examples():
+        st.latex(rf"\mathrm{{PGCD}}({left},{right})={common}")
+    st.caption("143 et 187 partagent 11. La paire témoin 143 et 85 a un PGCD égal à 1.")

@@ -7,8 +7,12 @@ from app.components.shared import OPERATIONS, SCENARIOS, display_table, download
 
 st.title("Mesures")
 st.caption(
-    "Les durées mesurent la génération, l’audit local et l’aller-retour de chiffrement. "
-    "Un dépassement signifie que la mesure a franchi le budget configuré."
+    "Résultats des expériences automatisées · génération, audit, chiffrement, déchiffrement et "
+    "aller-retour complet. L’aller-retour couvre les deux étapes du même essai."
+)
+st.caption("Le budget est contrôlé à la fin de l’opération. Il ne provoque aucun arrêt en cours.")
+st.info(
+    "Expériences de cryptanalyse indisponibles. Les graphiques affichent les opérations mesurées."
 )
 data = get_results()
 if data.empty:
@@ -16,7 +20,7 @@ if data.empty:
     st.stop()
 filters = st.columns(3)
 scenarios = sorted(data["scenario"].unique())
-operations = sorted(data["operation"].unique())
+operations = [key.value for key in OPERATIONS if key in set(data["operation"])]
 bits = sorted(data["modulus_bits"].unique())
 scenario = filters[0].multiselect(
     "Scénarios", scenarios, default=scenarios, format_func=SCENARIOS.__getitem__

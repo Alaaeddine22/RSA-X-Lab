@@ -14,7 +14,8 @@ docs
 tests
 notebooks
 scripts
-data/test_vectors
+data/test_vectors/*
+!data/test_vectors/rsa.json
 data/public_keys
 data/datasets
 requirements-dev.txt

@@ -10,6 +10,7 @@ from src.rsa.encryption import encrypt_oaep, encrypt_text
 from src.rsa.keygen import GenerationLimit, generate_reference, generate_toy, reference_public
 
 st.title("Générateur RSA")
+st.caption("Expérience automatisée · clés synthétiques, chiffrement et déchiffrement.")
 with st.form("generator"):
     scenario = st.selectbox("Scénario", tuple(Scenario), format_func=SCENARIOS.__getitem__)
     bits = st.select_slider(

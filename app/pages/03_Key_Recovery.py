@@ -2,11 +2,30 @@
 
 import streamlit as st
 
+from src.education import rsa_vector_example
 from src.models import Scenario
 
 st.title("Calculs RSA")
+st.caption(
+    "Démonstration pédagogique · relations RSA avec des facteurs et un exposant privés connus."
+)
+st.info("La récupération de clé privée depuis des paramètres publics est indisponible.")
 st.latex(r"\varphi(n)=(p-1)(q-1),\qquad ed\equiv1\pmod{\varphi(n)}")
 st.latex(r"C=M^e\bmod n,\qquad M=C^d\bmod n")
+with st.expander("Vérifier le vecteur pédagogique publié"):
+    result = rsa_vector_example()
+    key = result.pair
+    st.latex(rf"{key.public.modulus}={key.private.p}\cdot{key.private.q}")
+    st.latex(
+        rf"\varphi(n)={result.totient},\quad {key.public.exponent}\cdot"
+        rf"{key.private.exponent}\equiv1\pmod{{{result.totient}}}"
+    )
+    st.latex(rf"M={result.message},\quad C={result.ciphertext},\quad M'={result.decrypted}")
+    if result.valid:
+        st.success(f"Relations vérifiées. Chiffré de référence : {result.expected_ciphertext}.")
+    else:
+        st.error("Le calcul diffère du vecteur publié.")
+
 generated = st.session_state.get("generated")
 if generated is None or generated[0] is Scenario.SECURE_REFERENCE:
     st.info("Générez une clé pédagogique pour examiner ses calculs.")

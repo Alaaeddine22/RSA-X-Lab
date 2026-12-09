@@ -56,7 +56,35 @@ def _record(
     )
 
 
-def run_benchmark(config: ExperimentConfig) -> list[BenchmarkResult]:
+def _measure_crypto[Ciphertext](
+    encrypt: Callable[[], Ciphertext],
+    decrypt: Callable[[Ciphertext], str],
+    *,
+    split_crypto: bool,
+) -> tuple[tuple[Operation, int, bool | None], ...]:
+    if not split_crypto:
+        matched, duration = _measure(lambda: decrypt(encrypt()) == MESSAGE)
+        return ((Operation.ROUND_TRIP, duration, matched),)
+
+    start = perf_counter_ns()
+    ciphertext = encrypt()
+    encrypted = perf_counter_ns()
+    plaintext = decrypt(ciphertext)
+    end = perf_counter_ns()
+    matched = plaintext == MESSAGE
+    return (
+        (Operation.ENCRYPTION, encrypted - start, matched),
+        (Operation.DECRYPTION, end - encrypted, matched),
+        (Operation.ROUND_TRIP, end - start, matched),
+    )
+
+
+def run_benchmark(
+    config: ExperimentConfig,
+    *,
+    split_crypto: bool = False,
+) -> list[BenchmarkResult]:
+    """Conserve le format historique pour les appelants qui ne demandent pas le d?tail."""
     if type(config.trials) is not int or not 1 <= config.trials <= MAX_TRIALS:
         raise ValueError(f"Le nombre de répétitions doit être compris entre 1 et {MAX_TRIALS}.")
     if type(config.audit_budget_ms) is not int or not 1 <= config.audit_budget_ms <= 5_000:
@@ -109,22 +137,23 @@ def run_benchmark(config: ExperimentConfig) -> list[BenchmarkResult]:
                     )
                 )
                 primary = keys[0]
-                matched, duration = _measure(
-                    lambda key=primary: (
-                        decrypt_text(encrypt_text(MESSAGE, key.public), key) == MESSAGE
-                    )
+                measurements = _measure_crypto(
+                    partial(encrypt_text, MESSAGE, primary.public),
+                    partial(decrypt_text, key=primary),
+                    split_crypto=split_crypto,
                 )
-                rows.append(
+                rows.extend(
                     _record(
                         identifier,
                         scenario,
-                        Operation.ROUND_TRIP,
+                        operation,
                         bits,
                         distance,
                         duration,
                         config.audit_budget_ms,
                         matched,
                     )
+                    for operation, duration, matched in measurements
                 )
 
     if config.include_reference:
@@ -145,21 +174,22 @@ def run_benchmark(config: ExperimentConfig) -> list[BenchmarkResult]:
                 )
             )
             if key is not None:
-                matched, duration = _measure(
-                    lambda private=key: (
-                        decrypt_oaep(encrypt_oaep(MESSAGE, private), private) == MESSAGE
-                    )
+                measurements = _measure_crypto(
+                    partial(encrypt_oaep, MESSAGE, key),
+                    partial(decrypt_oaep, private=key),
+                    split_crypto=split_crypto,
                 )
-                rows.append(
+                rows.extend(
                     _record(
                         identifier,
                         scenario,
-                        Operation.ROUND_TRIP,
+                        operation,
                         REFERENCE_BITS,
                         None,
                         duration,
                         config.audit_budget_ms,
                         matched,
                     )
+                    for operation, duration, matched in measurements
                 )
     return rows

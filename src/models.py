@@ -14,6 +14,8 @@ class Scenario(StrEnum):
 class Operation(StrEnum):
     KEY_GENERATION = "KEY_GENERATION"
     LOCAL_AUDIT = "LOCAL_AUDIT"
+    ENCRYPTION = "ENCRYPTION"
+    DECRYPTION = "DECRYPTION"
     ROUND_TRIP = "ROUND_TRIP"
 
 

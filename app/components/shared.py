@@ -14,9 +14,11 @@ SCENARIOS = {
     Scenario.SECURE_REFERENCE: "Référence OAEP",
 }
 OPERATIONS = {
-    Operation.KEY_GENERATION: "Génération",
-    Operation.LOCAL_AUDIT: "Audit local",
-    Operation.ROUND_TRIP: "Aller-retour",
+    Operation.KEY_GENERATION: "Génération des clés",
+    Operation.LOCAL_AUDIT: "Audit des paramètres",
+    Operation.ENCRYPTION: "Chiffrement",
+    Operation.DECRYPTION: "Déchiffrement",
+    Operation.ROUND_TRIP: "Aller-retour complet",
 }
 
 
