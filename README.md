@@ -47,4 +47,4 @@ Depuis la racine, utiliser [la méthodologie](docs/methodology.md) et [le notebo
 - [Rapport LaTeX](docs/report/main.tex), [présentation Beamer](docs/report/presentation.tex) et [script de démonstration](docs/demo_video.md).
 - [État du projet et preuves de recette](docs/PROJECT_STATUS.md).
 
-Le périmètre livré inclut un audit de facteurs détenus à la génération et un défi de chiffrement modulaire. Les méthodes de cryptanalyse sont présentées sous forme d’exemples annotés. La récupération automatisée de clés privées depuis des paramètres publics ne fait pas partie du produit.
+Le Sprint 5 vérifie des exemples fixes de division, de Fermat et de PGCD, ainsi qu’un vecteur RSA aux paramètres connus. Les mesures distinguent la génération, l’audit des paramètres, le chiffrement, le déchiffrement et l’aller-retour. Le budget est évalué après chaque opération. La factorisation automatisée, la récupération de clés à partir de paramètres publics et le défi de récupération restent bloqués. Le défi de chiffrement modulaire est disponible. [Recette du Sprint 5](docs/sprint_5.md)

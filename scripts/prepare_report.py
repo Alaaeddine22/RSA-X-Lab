@@ -1,6 +1,7 @@
 """Alimente le rapport et les diapositives à partir du benchmark publié."""
 
 import csv
+import json
 from pathlib import Path
 from statistics import median
 
@@ -23,6 +24,7 @@ def read_rows(name: str) -> list[dict[str, str]]:
 def main() -> None:
     observations = read_rows("benchmark.csv")
     group_stats = read_rows("summary.csv")
+    metadata = json.loads((RESULTS / "metadata.json").read_text(encoding="utf-8"))
     successful = sum(row["success"] == "True" for row in observations)
     timeouts = sum(row["timeout"] == "True" for row in observations)
     rows = []
@@ -31,16 +33,16 @@ def main() -> None:
         if not selected:
             continue
         reference = scenario == "SECURE_REFERENCE"
-        generation = [
-            int(row["elapsed_ns"]) for row in selected if row["operation"] == "KEY_GENERATION"
-        ]
-        round_trip = [
-            int(row["elapsed_ns"]) for row in selected if row["operation"] == "ROUND_TRIP"
-        ]
-        round_trip_ms = f"{median(round_trip) / 1_000_000:.3f}" if round_trip else "--"
+        medians = []
+        for operation in ("KEY_GENERATION", "ENCRYPTION", "DECRYPTION", "ROUND_TRIP"):
+            durations = [
+                int(row["elapsed_ns"]) for row in selected if row["operation"] == operation
+            ]
+            medians.append(f"{median(durations) / 1_000_000:.3f}" if durations else "--")
         rows.append(
-            f"{label} & {'2048' if reference else '16 à 64'} & {len(selected)} "
-            f"& {median(generation) / 1_000_000:.3f} & {round_trip_ms} " + r"\\"
+            f"{label} & {'2048' if reference else '16 à 64'} & {len(selected)} & "
+            + " & ".join(medians)
+            + r" \\"
         )
 
     plots = []
@@ -61,6 +63,7 @@ def main() -> None:
             f"\\newcommand{{\\MeasureCount}}{{{len(observations)}}}",
             f"\\newcommand{{\\ValidatedCount}}{{{successful}}}",
             f"\\newcommand{{\\BudgetCount}}{{{timeouts}}}",
+            f"\\newcommand{{\\CryptanalysisCount}}{{{metadata.get('cryptanalysis_runs', 0)}}}",
             "\\newcommand{\\ResultRows}{%",
             *rows,
             "}",

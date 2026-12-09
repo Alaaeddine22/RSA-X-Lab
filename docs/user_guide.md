@@ -5,8 +5,8 @@
 | Vue d’ensemble | Consulter les mesures enregistrées et ouvrir une étape du laboratoire. |
 | Générateur RSA | Choisir le scénario et la taille pédagogique, générer les clés, exporter le public, chiffrer et déchiffrer un message. |
 | Audit des clés | Auditer le dernier lot pédagogique et lire les exemples annotés. |
-| Calculs RSA | Voir les relations mathématiques de la clé générée et les blocs du dernier message. |
-| Mesures | Filtrer par scénario, opération et taille. Choisir un graphique ou télécharger les données filtrées. |
+| Calculs RSA | Vérifier le vecteur publié, voir les relations de la clé générée et les blocs du dernier message. |
+| Mesures | Filtrer par scénario, opération et taille. Choisir un graphique ou télécharger les données filtrées. Les sélections distinguent chiffrement, déchiffrement et aller-retour complet. |
 | Défi RSA | Créer un énoncé, saisir un chiffré décimal et le vérifier. La solution est révélée sur action explicite. |
 | Rapports | Télécharger les observations, les paramètres de collecte et un graphique HTML autonome. |
 

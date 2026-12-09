@@ -4,5 +4,5 @@
 - `RSAKeyPair` associe une clé publique aux facteurs et à l’exposant privés qui restent en mémoire.
 - `AuditResult` contient des indicateurs de validité, taille, proximité et réutilisation de facteurs. Les facteurs restent hors du résultat.
 - `ExperimentConfig` décrit la graine, les répétitions, le budget de mesure et la présence de la référence.
-- `BenchmarkResult` conserve l’opération, la taille, le temps en nanosecondes et, le cas échéant, la raison de l’échec. La distance est omise pour la référence.
+- `BenchmarkResult` conserve l’opération, la taille, le temps en nanosecondes et, le cas échéant, la raison de l’échec. La distance est omise pour la référence. `timeout` indique un dépassement constaté après exécution. `ENCRYPTION` et `DECRYPTION` sont les phases d’un même `ROUND_TRIP`. Les trois observations partagent l’identifiant de lot.
 - `Challenge` présente une clé publique avec un message entier. La réponse attendue est une donnée de session.
