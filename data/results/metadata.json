@@ -1,0 +1,30 @@
+{
+  "utc": "2026-12-09T16:32:15.416545+00:00",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "processor": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+  "logical_cpus": 8,
+  "python": "3.12.10",
+  "packages": {
+    "cryptography": "50.0.2",
+    "pandas": "2.3.3",
+    "plotly": "6.5.2",
+    "streamlit": "1.65.0",
+    "sympy": "1.14.0"
+  },
+  "config": {
+    "trials": 10,
+    "seed": 314159,
+    "include_reference": true,
+    "audit_budget_ms": 250
+  },
+  "toy_bits": [
+    16,
+    24,
+    32,
+    40,
+    48,
+    64
+  ],
+  "generation_attempt_limit": 512,
+  "observations": 560
+}

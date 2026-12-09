@@ -1,0 +1,233 @@
+{
+  "seed": 314159,
+  "groups": [
+    {
+      "scenario": "SMALL_MODULUS",
+      "bits": 16,
+      "public_keys": [
+        {
+          "n": "35621",
+          "e": 257,
+          "bits": 16
+        }
+      ]
+    },
+    {
+      "scenario": "SMALL_MODULUS",
+      "bits": 24,
+      "public_keys": [
+        {
+          "n": "8396473",
+          "e": 65537,
+          "bits": 24
+        }
+      ]
+    },
+    {
+      "scenario": "SMALL_MODULUS",
+      "bits": 32,
+      "public_keys": [
+        {
+          "n": "2380059749",
+          "e": 65537,
+          "bits": 32
+        }
+      ]
+    },
+    {
+      "scenario": "SMALL_MODULUS",
+      "bits": 40,
+      "public_keys": [
+        {
+          "n": "618420386887",
+          "e": 65537,
+          "bits": 40
+        }
+      ]
+    },
+    {
+      "scenario": "SMALL_MODULUS",
+      "bits": 48,
+      "public_keys": [
+        {
+          "n": "179091311237233",
+          "e": 65537,
+          "bits": 48
+        }
+      ]
+    },
+    {
+      "scenario": "SMALL_MODULUS",
+      "bits": 64,
+      "public_keys": [
+        {
+          "n": "14337938478703262491",
+          "e": 65537,
+          "bits": 64
+        }
+      ]
+    },
+    {
+      "scenario": "CLOSE_PRIMES",
+      "bits": 16,
+      "public_keys": [
+        {
+          "n": "51067",
+          "e": 257,
+          "bits": 16
+        }
+      ]
+    },
+    {
+      "scenario": "CLOSE_PRIMES",
+      "bits": 24,
+      "public_keys": [
+        {
+          "n": "8409991",
+          "e": 65537,
+          "bits": 24
+        }
+      ]
+    },
+    {
+      "scenario": "CLOSE_PRIMES",
+      "bits": 32,
+      "public_keys": [
+        {
+          "n": "2502700693",
+          "e": 65537,
+          "bits": 32
+        }
+      ]
+    },
+    {
+      "scenario": "CLOSE_PRIMES",
+      "bits": 40,
+      "public_keys": [
+        {
+          "n": "618288133933",
+          "e": 65537,
+          "bits": 40
+        }
+      ]
+    },
+    {
+      "scenario": "CLOSE_PRIMES",
+      "bits": 48,
+      "public_keys": [
+        {
+          "n": "181739113534081",
+          "e": 65537,
+          "bits": 48
+        }
+      ]
+    },
+    {
+      "scenario": "CLOSE_PRIMES",
+      "bits": 64,
+      "public_keys": [
+        {
+          "n": "18313360672303029973",
+          "e": 65537,
+          "bits": 64
+        }
+      ]
+    },
+    {
+      "scenario": "SHARED_PRIME",
+      "bits": 16,
+      "public_keys": [
+        {
+          "n": "33221",
+          "e": 257,
+          "bits": 16
+        },
+        {
+          "n": "46127",
+          "e": 257,
+          "bits": 16
+        }
+      ]
+    },
+    {
+      "scenario": "SHARED_PRIME",
+      "bits": 24,
+      "public_keys": [
+        {
+          "n": "9128611",
+          "e": 65537,
+          "bits": 24
+        },
+        {
+          "n": "9986969",
+          "e": 65537,
+          "bits": 24
+        }
+      ]
+    },
+    {
+      "scenario": "SHARED_PRIME",
+      "bits": 32,
+      "public_keys": [
+        {
+          "n": "2584964111",
+          "e": 65537,
+          "bits": 32
+        },
+        {
+          "n": "2469816673",
+          "e": 65537,
+          "bits": 32
+        }
+      ]
+    },
+    {
+      "scenario": "SHARED_PRIME",
+      "bits": 40,
+      "public_keys": [
+        {
+          "n": "825822764891",
+          "e": 65537,
+          "bits": 40
+        },
+        {
+          "n": "771539484743",
+          "e": 65537,
+          "bits": 40
+        }
+      ]
+    },
+    {
+      "scenario": "SHARED_PRIME",
+      "bits": 48,
+      "public_keys": [
+        {
+          "n": "246047332362647",
+          "e": 65537,
+          "bits": 48
+        },
+        {
+          "n": "173591147853283",
+          "e": 65537,
+          "bits": 48
+        }
+      ]
+    },
+    {
+      "scenario": "SHARED_PRIME",
+      "bits": 64,
+      "public_keys": [
+        {
+          "n": "13957962182319252197",
+          "e": 65537,
+          "bits": 64
+        },
+        {
+          "n": "11932629573338500603",
+          "e": 65537,
+          "bits": 64
+        }
+      ]
+    }
+  ]
+}
