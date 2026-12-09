@@ -37,8 +37,12 @@ def gcd_examples() -> tuple[tuple[int, int, int], ...]:
     return ((143, 187, gcd(143, 187)), (143, 85, gcd(143, 85)))
 
 
+def load_teaching_vector() -> dict[str, int]:
+    return json.loads((ROOT / "data/test_vectors/rsa.json").read_text(encoding="utf-8"))
+
+
 def rsa_vector_example() -> RSAVectorCheck:
-    vector = json.loads((ROOT / "data/test_vectors/rsa.json").read_text(encoding="utf-8"))
+    vector = load_teaching_vector()
     p, q, d = vector["p"], vector["q"], vector["d"]
     pair = RSAKeyPair(RSAPublicKey(vector["n"], vector["e"]), RSAPrivateKey(p, q, d))
     message, expected = vector["message"], vector["ciphertext"]

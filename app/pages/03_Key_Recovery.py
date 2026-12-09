@@ -10,6 +10,9 @@ st.caption(
     "Démonstration pédagogique · relations RSA avec des facteurs et un exposant privés connus."
 )
 st.info("La récupération de clé privée depuis des paramètres publics est indisponible.")
+st.caption(
+    "Le vecteur fournit p, q et d. La vérification compare leur produit, l’inverse modulaire et les messages attendus."
+)
 st.latex(r"\varphi(n)=(p-1)(q-1),\qquad ed\equiv1\pmod{\varphi(n)}")
 st.latex(r"C=M^e\bmod n,\qquad M=C^d\bmod n")
 with st.expander("Vérifier le vecteur pédagogique publié"):

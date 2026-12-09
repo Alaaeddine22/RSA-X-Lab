@@ -2,6 +2,7 @@
 
 import streamlit as st
 
+from app.components.demonstrations import render_demo_runner
 from app.components.shared import SCENARIOS
 from src.education import division_example, fermat_example, gcd_examples
 from src.models import Scenario
@@ -54,3 +55,5 @@ with st.expander("Facteur réutilisé · PGCD"):
     for left, right, common in gcd_examples():
         st.latex(rf"\mathrm{{PGCD}}({left},{right})={common}")
     st.caption("143 et 187 partagent 11. La paire témoin 143 et 85 a un PGCD égal à 1.")
+
+render_demo_runner()
