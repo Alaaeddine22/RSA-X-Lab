@@ -84,7 +84,7 @@ def run_benchmark(
     *,
     split_crypto: bool = False,
 ) -> list[BenchmarkResult]:
-    """Conserve le format historique pour les appelants qui ne demandent pas le d?tail."""
+    """Conserve le format historique pour les appelants qui ne demandent pas le détail."""
     if type(config.trials) is not int or not 1 <= config.trials <= MAX_TRIALS:
         raise ValueError(f"Le nombre de répétitions doit être compris entre 1 et {MAX_TRIALS}.")
     if type(config.audit_budget_ms) is not int or not 1 <= config.audit_budget_ms <= 5_000:
