@@ -20,3 +20,8 @@ docs/report/*.nav
 docs/report/*.out
 docs/report/*.snm
 docs/report/*.toc
+
+/.env.*
+!/.env.example
+/docs/report/
+/docs/demo_video.md

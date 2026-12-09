@@ -16,4 +16,10 @@ Le bench RSA permet aussi de superviser l’ensemble du lot en CLI. Le sous-proc
 
 La division d’essai automatisée, Fermat automatisé, l’extraction de facteurs à partir d’un lot de modules publics et la reconstruction privée demeurent bloqués. Une telle automatisation permettrait d’extraire des paramètres privés à partir de données publiques. Le catalogue fixe est limité aux opérandes publiés. Le critère d’arrêt strict des expériences de cryptanalyse demeure bloqué malgré l’arrêt vérifié pour les opérations disponibles. Le défi initial de récupération dépend de cette capacité et reste indisponible. [Recette](ACCEPTANCE_REPORT.md) · [Sécurité](security.md)
 
-Les vérifications locales utilisent Windows, l’environnement virtuel du projet et Docker Compose. Les écritures et actions Git ou Docker ont été exécutées avec les autorisations nécessaires. La CI distante attend une publication. La soutenance peut démontrer les étapes, le score, une trace interrompue et la distinction entre les deux chronomètres.
+Les vérifications locales utilisent Windows, l’environnement virtuel du projet et Docker Compose. Les écritures et actions Git ou Docker ont été exécutées avec les autorisations nécessaires. Le workflow distant est consultable dans GitHub Actions. La soutenance peut démontrer les étapes, le score, une trace interrompue et la distinction entre les deux chronomètres.
+
+## Audit préalable à v0.9.0
+
+La recette a reproduit les 87 tests et la couverture de 95,45 %. Docker a servi les sept vues et renvoyé HTTP 200 pour la racine et la route de santé. Les exports contiennent 940 mesures RSA et 60 traces arithmétiques. La branche historique RSA Core passe ses 29 tests avec 89,24 % de couverture, sous le seuil de 90 %. Pour la publication, sa référence avance jusqu’au premier descendant validant l’audit, avec 31 tests et 96,02 % de couverture. Les commits du jalon initial restent dans son historique.
+
+Les supports académiques et leurs anciennes versions sont conservés dans le workspace. L’historique public écarte leur contenu et utilise une adresse d’auteur de confidentialité GitHub.

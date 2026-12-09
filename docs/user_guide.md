@@ -12,6 +12,6 @@
 
 Pour la démonstration, choisir « Premier réutilisé » et une taille de 24 bits. L’audit doit indiquer la réutilisation pour les deux clés. Revenir ensuite au générateur et vérifier un aller-retour sur « Soutenance RSA ».
 
-Pour le notebook, sélectionner le noyau Python de `.venv` dans VS Code avec l’extension Jupyter, puis exécuter les cellules dans l’ordre. Après une nouvelle collecte, regénérer les données LaTeX avec `python -m scripts.prepare_report`. Depuis `docs/report`, lancer `tectonic main.tex` et `tectonic presentation.tex` ou compiler les deux fichiers avec une distribution LaTeX équipée de Babel français et PGFPlots.
+Pour le notebook, sélectionner le noyau Python de `.venv` dans VS Code avec l’extension Jupyter, puis exécuter les cellules dans l’ordre. Les commandes de reproduction du benchmark figurent dans le [README](../README.md). Les sources et PDF académiques sont conservés dans le workspace local.
 
 Dans Mesures, utilisez les filtres de la section arithmétique pour comparer les exemples de Fermat aux distances 4 et 12. Dans Audit, relancez une trace avec une limite d’une étape pour voir un résultat partiel. Pour le lot historique, l’option CLI `--deadline-ms` supervise la durée du lot entier et préserve les exports existants en cas d’arrêt.

@@ -20,5 +20,5 @@ Les statuts sont évalués sur le libellé du cahier des charges. Les calculs de
 | REC-14 | Tests et linting réussis | PASS | [Preuve de recette](../data/results/validation.json) · tests, couverture et Ruff | [Journal d’exécution](sprint_6.md). |
 | REC-15 | Docker validé | PASS | [Compose](../compose.yaml) · image et service publiés sur la boucle locale | [Healthcheck, HTTP et parcours](sprint_6.md). |
 | REC-16 | Documentation complète | PASS | [Audit](FINAL_AUDIT.md) · [Guide](user_guide.md) · [Contrats](interface_contract.md) | Les limites des modules indisponibles sont documentées. |
-| REC-17 | Rapport académique préparé | PASS | [Rapport PDF](report/main.pdf) · [Présentation PDF](report/presentation.pdf) | Sources LaTeX recompilées avec les résultats de collecte. |
-| REC-18 | Dépôt prêt à être publié | PASS | Branche locale `feature/final-validation`, historique de `main` préservé | Contrôle Git final. Fusion et publication en attente de validation humaine. |
+| REC-17 | Rapport académique préparé | PASS | Rapport et présentation compilés localement et conservés dans le workspace académique | Sources LaTeX recompilées avec les résultats de collecte. |
+| REC-18 | Dépôt prêt à être publié | PASS | Recette locale validée pour la publication de `v0.9.0` | Contrôle des références Git et séparation des supports académiques. |
