@@ -2,12 +2,18 @@ name: rsa-x-lab
 services:
   lab:
     build: .
+    init: true
     ports:
       - "127.0.0.1:${RSA_X_LAB_PORT:-8501}:8501"
     read_only: true
     tmpfs:
       - /tmp
+    volumes:
+      - lab-data:/lab/runtime
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
+
+volumes:
+  lab-data:

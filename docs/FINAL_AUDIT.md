@@ -1,5 +1,29 @@
 # Audit final du laboratoire
 
+**Livraison finale.** La recette Windows de référence a validé 192 tests avec 94,43 % de couverture avec branches, Docker Desktop et les huit vues dans Edge. La matrice compte 16 critères validés. Le défi officiel et le rapport académique suspendu restent ouverts. Les bilans suivants retracent les jalons précédents. [Validation Windows](FINAL_VALIDATION.md) · [Exigences de l’enseignant](TEACHER_REQUIREMENTS.md).
+
+**Sprint 15 :** le parcours guidé est lié à la clé et la validation à la recherche et au message. Le défi de décomposition est un entraînement local ; la recette officielle demeure en attente. [Journal technique](sprint_15.md).
+
+**Mise à jour Sprint 14.** Le bilan courant et les contrôles réels sont dans [sprint_14.md](sprint_14.md) et la [matrice de recette](ACCEPTANCE_REPORT.md). Les paragraphes suivants sont des jalons historiques, non des affirmations sur la version courante.
+
+## Recette classique et quantique du Sprint 11
+
+Les observations disponibles couvrent 10 vérifications de division, 20 identités de Fermat et 20 calculs de PGCD sur des paires de cours archivées. Le simulateur local a donné les périodes estimées 4 et 6 sur les deux circuits aux périodes déjà fournies. Les sources et périmètres des chronométrages restent distincts.
+
+La recette a contrôlé le produit, le totient, l’inversion et le déchiffrement avec les paramètres détenus. Le plafond d’étapes conserve une trace partielle et le délai peut interrompre le processus. Le défi inédit reste en attente des données de l’enseignant. Les critères REC-03, 04, 05, 06, 08 et 12 restent BLOCKED. [Preuves et limites](sprint_11.md) · [Matrice](ACCEPTANCE_REPORT.md)
+
+## Recette académique du Sprint 9
+
+Le cahier des charges du sujet 4 fixe les objectifs de génération et d’explication de RSA, de factorisation contrôlée, de reconstruction privée, de comparaison des méthodes, de détection de facteur partagé, de mesure des attaques et de défi inédit. Le prototype valide la génération, l’audit des facteurs détenus, les allers-retours avec une clé connue, les exercices et le protocole de mesure des opérations disponibles.
+
+Le scénario « Premiers éloignés » complète les scénarios de génération. La comparaison contrôlée du Sprint 9 utilise 96 clés synthétiques et 480 observations d’opérations réalisées, sous une graine publiée. Les archives conservent leurs 940 opérations RSA et leurs 60 démonstrations supervisées. Les mesures d’attaque restent indisponibles.
+
+La vérification du délai réel concerne le processus enfant de démonstration ou de collecte. Le plafond d’étapes conserve la trace partielle. Un budget dépassé après exécution reste un constat, distinct de l’interruption. Le test de non-régression vérifie qu’une collecte arrêtée préserve l’export précédent.
+
+Les critères REC-03, REC-04, REC-05 et REC-06 restent ouverts car la factorisation automatique, la recherche de facteurs communs sur des modules publics et la reconstruction privée ne sont pas exécutées. REC-08 reste ouvert pour l’interruption d’attaques. REC-12 dépend de la récupération et du jeu inédit de l’enseignant, actuellement absent. [Recette des 18 critères](ACCEPTANCE_REPORT.md) · [État du défi](final_challenge.md) · [Journal et preuves Sprint 9](sprint_9.md)
+
+## Historique des recettes
+
 ## Périmètre vérifié
 
 La branche du Sprint 6 est issue du commit `9f4a471` du Sprint 5. Le lot historique de 940 lignes, ses statistiques et ses métadonnées sont conservés. [Méthodologie](methodology.md)

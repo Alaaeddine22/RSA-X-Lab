@@ -1,15 +1,16 @@
 """Traces arithmétiques à partir des seuls exemples publiés du laboratoire."""
 
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import StrEnum
 from time import perf_counter_ns
 
+from src.arithmetic import ArithmeticChecks, check_factor_witness
 from src.execution import ExecutionStatus
 
 MAX_STEPS = 32
 DEFAULT_STEPS = 16
-DEFAULT_DEADLINE_MS = 3000
+DEFAULT_DEADLINE_MS = 5000
 
 DIVIDEND = 221
 DIVISORS = (11, 13, 17)
@@ -64,13 +65,14 @@ class LessonTrace:
     duration_ns: int
     status: ExecutionStatus
     valid: bool
+    checks: ArithmeticChecks | None = None
 
 
 class _StepLimit(Exception):
     """Le prochain calcul dépasserait le plafond d’étapes."""
 
 
-def _division(step: Callable[[Callable[[], str]], None]) -> bool:
+def _division(step: Callable[[Callable[[], str]], None]) -> tuple[bool, ArithmeticChecks]:
     remainders = []
     for divisor in DIVISORS:
 
@@ -80,10 +82,14 @@ def _division(step: Callable[[Callable[[], str]], None]) -> bool:
             return f"{DIVIDEND} = {divisor} × {quotient} + {remainder} (reste {remainder})"
 
         step(divide)
-    return remainders == [1, 0, 0]
+    valid = remainders == [1, 0, 0]
+    divisors = tuple(d for d, r in zip(DIVISORS, remainders, strict=True) if r == 0)
+    return valid, ArithmeticChecks(calculation_correct=valid, confirmed_divisors=divisors)
 
 
-def _fermat(lesson: Lesson, step: Callable[[Callable[[], str]], None]) -> bool:
+def _fermat(
+    lesson: Lesson, step: Callable[[Callable[[], str]], None]
+) -> tuple[bool, ArithmeticChecks]:
     p, q = FERMAT_FACTORS[lesson]
     a, b = (p + q) // 2, (q - p) // 2
     step(lambda: f"p = {p} et q = {q}. a = (p + q)/2 = {a}, b = (q − p)/2 = {b}.")
@@ -96,10 +102,14 @@ def _fermat(lesson: Lesson, step: Callable[[Callable[[], str]], None]) -> bool:
         return f"|p − q| = {q - p}. p × q = {n} et {a}² − {b}² = {squares}."
 
     step(compare)
-    return matches
+    expected = 221 if lesson is Lesson.FERMAT_NEAR else 253
+    witness = check_factor_witness(expected, p, q)
+    return matches, replace(witness, calculation_correct=matches)
 
 
-def _euclid(lesson: Lesson, step: Callable[[Callable[[], str]], None]) -> bool:
+def _euclid(
+    lesson: Lesson, step: Callable[[Callable[[], str]], None]
+) -> tuple[bool, ArithmeticChecks]:
     a, b, expected = EUCLID_VALUES[lesson]
     while b:
 
@@ -111,7 +121,10 @@ def _euclid(lesson: Lesson, step: Callable[[Callable[[], str]], None]) -> bool:
             return equation
 
         step(divide)
-    return a == expected
+    valid = a == expected
+    return valid, ArithmeticChecks(
+        calculation_correct=valid, gcd_value=a, common_factor_absent=a == 1
+    )
 
 
 def _rsa(step: Callable[[Callable[[], str]], None]) -> bool:
@@ -157,15 +170,18 @@ def trace_lesson(lesson: Lesson, *, iteration_limit: int) -> LessonTrace:
     try:
         match lesson:
             case Lesson.DIVISION:
-                valid = _division(step)
+                valid, checks = _division(step)
             case Lesson.FERMAT_NEAR | Lesson.FERMAT_WIDE:
-                valid = _fermat(lesson, step)
+                valid, checks = _fermat(lesson, step)
             case Lesson.EUCLID_SHARED | Lesson.EUCLID_COPRIME:
-                valid = _euclid(lesson, step)
+                valid, checks = _euclid(lesson, step)
             case Lesson.RSA_VECTOR:
                 valid = _rsa(step)
+                checks = ArithmeticChecks(calculation_correct=valid)
     except _StepLimit:
         return LessonTrace(
             tuple(rows), perf_counter_ns() - start, ExecutionStatus.ITERATION_LIMIT, False
         )
-    return LessonTrace(tuple(rows), perf_counter_ns() - start, ExecutionStatus.COMPLETED, valid)
+    return LessonTrace(
+        tuple(rows), perf_counter_ns() - start, ExecutionStatus.COMPLETED, valid, checks
+    )

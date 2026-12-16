@@ -8,7 +8,7 @@
 
 Laboratoire francophone de cryptographie appliquée. RSA-X-Lab montre comment la taille du module, la proximité des facteurs et la réutilisation d’un nombre premier affectent des clés synthétiques. Il permet de générer les clés, vérifier les relations RSA, mesurer les opérations reproductibles et étudier leurs limites.
 
-**v0.9.0 est une version intermédiaire fonctionnelle.** La recette compte 12 critères validés et 6 exigences scientifiques bloquées. [Notes de version](docs/RELEASE_NOTES.md) · [Recette détaillée](docs/ACCEPTANCE_REPORT.md)
+**Livraison finale validée sous Windows.** Les huit vues ont été vérifiées dans Microsoft Edge. Le laboratoire couvre les opérations RSA, la recherche de facteurs sur les clés synthétiques de 16 et 24 bits et la simulation modulaire pour 15 et 21. [Validation Windows](docs/FINAL_VALIDATION.md) · [Matrice de recette](docs/ACCEPTANCE_REPORT.md)
 
 ## Aperçu
 
@@ -22,16 +22,17 @@ Laboratoire francophone de cryptographie appliquée. RSA-X-Lab montre comment la
 | --- | --- |
 | Vue d’ensemble | Indicateurs tirés des observations et de la dernière recette locale. |
 | Générateur RSA | Clés synthétiques de 16 à 64 bits, référence OAEP de 2048 bits, chiffrement et déchiffrement UTF-8. |
-| Audit des clés | Contrôle des facteurs détenus et six démonstrations sur des opérandes publiés. |
-| Calculs RSA | Vérification des relations mathématiques et du vecteur de cours. |
+| Audit des clés | Contrôles, atelier et recherche supervisée sur les clés générées de 16 ou 24 bits. |
+| Calculs RSA | Vérification des relations RSA et validation indépendante des résultats de recherche, avec restitution du message de cours. |
 | Mesures | Filtres par opération, scénario et taille, graphiques et exports CSV et JSON. |
 | Défi RSA | Exercice de chiffrement entier et quatre questions corrigées, avec score de session. |
 | Rapports | Accès aux mesures, aux métadonnées et aux recommandations. |
+| Laboratoire quantique | Estimation de phase et recherche modulaire pour 15 et 21 avec Qiskit Aer. |
 
 ## Architecture et technologies
 
 - `src/rsa/`, `src/lessons.py` et `src/execution.py` gèrent la génération, les calculs sur vecteurs fixes et la supervision des processus. Python 3.12, SymPy et Cryptography assurent les opérations métier.
-- `app/` présente les sept vues avec Streamlit, Pandas et Plotly. Les scripts publient des données CSV et JSON que l’application et le notebook peuvent lire.
+- `app/` présente les huit vues avec Streamlit, Pandas et Plotly. Les scripts publient des données CSV et JSON que l’application et le notebook peuvent lire.
 - Pytest, pytest-cov, Ruff et GitHub Actions contrôlent le projet. Docker Compose installe et exécute le service local. [Architecture](docs/architecture.md) · [Contrats](docs/interface_contract.md)
 
 ## Installation et démarrage
@@ -41,8 +42,9 @@ Laboratoire francophone de cryptographie appliquée. RSA-X-Lab montre comment la
 ```powershell
 docker compose config
 docker compose build
-docker compose up -d
+docker compose up -d --wait --wait-timeout 120
 docker compose ps
+docker compose exec -T lab python -m src.runtime_smoke --http
 ```
 
 Le service est accessible sur [localhost:8501](http://localhost:8501). Le port hôte peut être changé avec `RSA_X_LAB_PORT`.
@@ -52,7 +54,7 @@ Le service est accessible sur [localhost:8501](http://localhost:8501). Le port h
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run app/Home.py
+.\.venv\Scripts\python.exe -m streamlit run streamlit_app.py
 ```
 
 ## Tests et qualité
@@ -66,7 +68,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-La recette locale de v0.9.0 a exécuté **87 tests avec succès**, atteint **95,45 % de couverture** du moteur et confirmé les sept vues et la route de santé Docker. Le badge GitHub Actions reflète l’état du workflow distant. [Audit](docs/FINAL_AUDIT.md)
+La recette Windows de référence a exécuté **192 tests avec succès** et atteint **94,43 % de couverture avec branches** de `src`. La répétition dans le clone de publication a également réussi les 192 tests et mesuré 94,38 %. Ruff, le contrôle du formatage et `pip check` ont réussi. Docker Compose a déclaré le service `healthy` et le test de fonctionnement en conteneur a réussi. [Détail de la validation](docs/FINAL_VALIDATION.md)
 
 ## Résultats expérimentaux
 
@@ -79,7 +81,7 @@ Le dépôt contient **1 000 observations**. Le lot de 940 lignes couvre la gén�
 
 ## Limites et suite du travail
 
-Les six exigences ouvertes couvrent la factorisation automatisée par division d’essai ou Fermat, l’analyse PGCD de lots de modules publics, la reconstruction de clés privées, l’arrêt des expériences de cryptanalyse et le défi de récupération. Les mesures publiées comportent **zéro expérience de cryptanalyse**. La supervision est validée sur les démonstrations et sur le lot RSA facultatif. [État du projet](docs/PROJECT_STATUS.md) · [Sécurité](docs/security.md)
+À l'origine, six exigences étaient ouvertes. Le Sprint 14 traite cinq de ces exigences sur les petites clés du laboratoire. Le défi officiel reste à fournir par l’enseignant ; les autres tailles, modules externes et clés réelles restent hors périmètre. [État du projet](docs/PROJECT_STATUS.md) · [Sécurité](docs/security.md)
 
 La feuille de route prévoit de consolider la reproductibilité sur plusieurs machines, de suivre la CI et de maintenir un relevé explicite des exigences ouvertes.
 
@@ -88,3 +90,51 @@ La feuille de route prévoit de consolider la reproductibilité sur plusieurs ma
 Alaaeddine Khassali · Reda Chouikh · Mohamed Wadi
 
 Code source distribué sous licence MIT. [Texte de la licence](LICENSE)
+
+## Catalogue du Sprint 8
+
+La branche locale `feature/scientific-integration` relie cinq vues à une clé et une observation persistantes. Les vérifications de la clé générée utilisent ses entiers exacts. Les exercices indépendants conservent leurs propres opérandes. Les exports CSV et JSON de Rapports portent sur une observation, une clé ou un lot et contiennent uniquement leurs champs publics.
+
+Le catalogue utilise SQLite et le volume Docker `lab-data`. Le parcours de défi propose trois niveaux et conserve ses scores. Les 1 000 observations archivées restent distinctes des nouvelles mesures locales. À ce jalon historique, six critères demeuraient ouverts. [Journal du Sprint 8](docs/sprint_8.md) · [Recette](docs/ACCEPTANCE_REPORT.md)
+
+## Comparaison scientifique du Sprint 9
+
+Le générateur propose des premiers proches ou éloignés selon le seuil pédagogique de 32. Mesures et Rapports consultent une collecte séparée de 480 observations. Les archives restent disponibles. Le cahier des charges, les vérifications et les critères ouverts figurent dans l’audit final. [Audit](docs/FINAL_AUDIT.md) · [Défi officiel](docs/final_challenge.md)
+
+Depuis la racine du dépôt, avec l’environnement Python du projet :
+
+```powershell
+python -m scripts.run_benchmark --compare-spacing --trials 8 --seed 9019 --budget-ms 250 --deadline-ms 30000
+```
+
+La collecte écrit dans data/results/sprint_9_spacing. Utilisez --output pour conserver une répétition dans un dossier séparé. La graine reproduit les données de génération, tandis que les durées dépendent du poste. [Notebook](notebooks/experimental_analysis.ipynb) · [Protocole](docs/methodology.md)
+
+## Laboratoire quantique
+
+La huitième vue simule l’estimation de phase de deux cycles connus, associés aux exemples de cours 15 et 21. Qiskit et Aer produisent des comptages sur CPU et le catalogue SQLite en conserve l’historique. La séparation entre les mesures RSA et celles du simulateur est maintenue dans Mesures et Rapports. [Guide](docs/quantum_lab.md) · [Recette](docs/sprint_10.md)
+
+La génération des supports académiques est suspendue jusqu’à autorisation explicite. Une sauvegarde locale hors dépôt contient les anciens PDF et sources LaTeX.
+
+## Comparaison classique et quantique
+
+Dans Audit, Méthodes étudiées présente les paramètres et les limites de la division, de Fermat, du PGCD et de l’estimation de phase. Mesures sépare le temps des vérifications arithmétiques des mesures Aer. Le laboratoire quantique montre les périodes fournies et celles estimées sur les comptages. Défi RSA propose six questions scientifiques et conserve le score de cet entraînement dans SQLite. [Résultats Sprint 11](docs/sprint_11.md) · [Limites de la recette](docs/ACCEPTANCE_REPORT.md)
+
+## Sprint 14 — expériences de recherche
+
+Voir le [journal technique et le parcours utilisateur](docs/sprint_14.md). La recherche classique utilise exclusivement des clés synthétiques du catalogue (16 et 24 bits) ; les autres tailles restent disponibles pour le chiffrement et les vérifications. La simulation modulaire quantique est limitée à 15 et 21. La collecte reproductible (72 observations) est indépendante des archives : `python -m scripts.run_classroom_search_benchmark`. Le Sprint 14 avait atteint 184 tests réussis et 92,09 % de couverture avec branches.
+
+## Sprint 15 — parcours guidé et défi sur la clé sélectionnée
+
+Le tableau de bord et les vues de génération, audit et calculs affichent les étapes réellement enregistrées pour chaque clé. La consultation historique est séparée du calcul actif. Les validations récentes mémorisent leur observation source et leur message ; le défi de décomposition corrige une proposition sur une clé de cours et conserve un score par clé. [Parcours et limites](docs/sprint_15.md).
+
+## Livraison finale et démarrage Windows
+
+[Correspondance avec le sujet de l'enseignant](docs/TEACHER_REQUIREMENTS.md). La version finale ajoute un challenge local à faiblesse masquée (16 bits), préserve l'entraînement et les mesures précédentes, et enrichit le notebook des durées de recherche. L'épreuve officielle reste en attente des données inédites de l'enseignant ; le rapport, la présentation et la vidéo ne sont pas livrés ici.
+
+Depuis PowerShell, à la racine du dossier, Docker Desktop démarré :
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Start-RSA-X-Lab.ps1
+```
+
+Pour lancer sans Docker : ajouter `-Mode Python`. En cas de port occupé : ajouter `-Port 8502`. Le démarrage Docker vérifie les réponses HTTP et exécute un smoke test de toutes les opérations essentielles dans un répertoire temporaire du volume, sans toucher au catalogue. Le test peut aussi être exécuté directement avec `docker compose exec -T lab python -m src.runtime_smoke --http`. La construction, le démarrage et le test de fonctionnement ont été rejoués sous Docker Desktop après la correction du délai des démonstrations. [Recette Windows](docs/FINAL_VALIDATION.md)

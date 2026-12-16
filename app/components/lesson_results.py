@@ -36,6 +36,7 @@ def render_lesson_results() -> None:
     if not complete.empty:
         chart = px.box(
             complete.assign(duration_us=complete["elapsed_ns"] / 1000),
+            title="Temps de calcul des démonstrations à opérandes fixes",
             x="scenario",
             y="duration_us",
             color="operation",
@@ -48,6 +49,11 @@ def render_lesson_results() -> None:
             template="plotly_dark",
         )
         st.plotly_chart(chart, theme=None)
+        st.caption(
+            f"Source : demonstrations.json · N = {len(complete)} observation(s) validée(s). "
+            "La dispersion concerne les exercices terminés. Les délais de démarrage et les "
+            "interruptions sont relevés séparément dans le tableau."
+        )
     st.dataframe(
         filtered,
         hide_index=True,

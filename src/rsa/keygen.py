@@ -58,6 +58,8 @@ def generate_toy(
                 continue
         else:
             q = _prime(bits // 2, choose)
+        if scenario is Scenario.FAR_PRIMES and abs(p - q) <= CLOSE_DISTANCE:
+            continue
         candidates = (q,)
         if scenario is Scenario.SHARED_PRIME:
             candidates += (_prime(bits // 2, choose),)

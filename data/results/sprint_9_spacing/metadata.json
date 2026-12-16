@@ -1,0 +1,48 @@
+{
+  "utc": "2026-12-10T09:19:14.677382+00:00",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "processor": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+  "logical_cpus": 8,
+  "python": "3.12.10",
+  "packages": {
+    "cryptography": "50.0.2",
+    "pandas": "2.3.3",
+    "plotly": "6.5.2",
+    "streamlit": "1.65.0",
+    "sympy": "1.14.0"
+  },
+  "config": {
+    "trials": 8,
+    "seed": 9019,
+    "include_reference": false,
+    "audit_budget_ms": 250
+  },
+  "toy_bits": [
+    16,
+    24,
+    32,
+    40,
+    48,
+    64
+  ],
+  "generation_attempt_limit": 512,
+  "observations": 480,
+  "operations_observed": [
+    "DECRYPTION",
+    "ENCRYPTION",
+    "KEY_GENERATION",
+    "LOCAL_AUDIT",
+    "ROUND_TRIP"
+  ],
+  "crypto_timing": "split_and_round_trip",
+  "budget_semantics": "checked_after_completion",
+  "cryptanalysis_runs": 0,
+  "scenarios": [
+    "CLOSE_PRIMES",
+    "FAR_PRIMES"
+  ],
+  "close_distance": 32,
+  "dataset": "sprint_9_spacing",
+  "batch_deadline_ms": 30000,
+  "batch_wall_ns": 2365161900
+}

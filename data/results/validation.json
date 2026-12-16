@@ -1,13 +1,24 @@
 {
-  "utc": "2026-12-09T20:47:30.493536+00:00",
-  "source": "pytest JUnit XML, coverage JSON et docs/ACCEPTANCE_REPORT.md",
-  "tests": 87,
-  "passed": 87,
+  "utc": "2026-12-16T16:50:10.754855+00:00",
+  "source": "Windows : rapport de couverture de référence, réexécution Pytest et matrice de recette",
+  "tests": 192,
+  "passed": 192,
   "failures": 0,
   "skipped": 0,
-  "coverage_percent": 95.45,
+  "coverage_percent": 94.43,
   "acceptance": {
-    "PASS": 12,
-    "BLOCKED": 6
+    "PASS": 16,
+    "BLOCKED": 2
+  },
+  "coverage_recheck_percent": 94.38,
+  "docker": {
+    "desktop_version": "4.99.0",
+    "compose_version": "5.7.0",
+    "status": "healthy",
+    "smoke_test": "passed"
+  },
+  "edge": {
+    "version": "159.0.4402.55",
+    "views_verified": 8
   }
 }

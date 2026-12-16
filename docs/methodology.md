@@ -37,3 +37,27 @@ Le lot arithmétique contient dix exécutions par scénario fixe, soit 60 lignes
 - Une étape correspond à une division pour les traces euclidiennes, à un jalon dans une identité de Fermat ou à une vérification dans le vecteur RSA. La distance est disponible pour les cas où une paire p, q est donnée.
 - Le délai de 3 000 ms et le plafond de 16 étapes sont appliqués lors de la collecte publiée. Une expiration temporelle arrête le processus. En l’absence de trace, le temps du calcul et le nombre d’étapes restent vides. Une interruption par itérations conserve les étapes faites.
 - Les médianes comparent des vérifications de vecteurs. Le nombre d’expériences de cryptanalyse demeure zéro.
+
+## Observation courante et archives
+
+Le catalogue mesure l’opération au compteur monotone local. Les valeurs observées sont consignées en nanosecondes. Les préréglages supervisés du catalogue consignent le temps du processus. Le jeu historique des démonstrations donne séparément `elapsed_ns` pour le calcul et `wall_ns` pour le processus. Comparez des opérations de même périmètre et notez le nombre d’observations effectivement tracées.
+
+Le graphique historique de proximité utilise les distances connues à la génération. Les tailles, les scénarios et les opérations peuvent varier ensemble. Cette série décrit une association et ne mesure aucun coût de factorisation. La série des démonstrations fixes garde les traces et les plafonds. Le nombre d’étapes du catalogue est renseigné lorsque le calcul a produit une trace.
+
+Les états explicites sont Réussi, Échoué et Interrompu. Un plafond de divisions ou un délai de processus atteint peut produire Interrompu. Les anciens enregistrements restent Non classé lorsque l’état n’avait pas été enregistré. Un dépassement de budget mesuré après l’opération historique RSA ne constitue pas une interruption.
+
+## Comparaison des écarts entre premiers · Sprint 9
+
+L’option --compare-spacing exécute le même moteur sur deux scénarios à chacune des tailles 16, 24, 32, 40, 48 et 64 bits. Un module proche satisfait |p − q| ≤ 32 et un module éloigné satisfait |p − q| > 32. Ce seuil sert aux scénarios pédagogiques. La référence OAEP et le scénario de partage restent hors de cette comparaison ciblée.
+
+La collecte consignée utilise la graine 9019 et huit essais par combinaison, soit 96 lots et 480 observations. Génération, audit, chiffrement, déchiffrement et aller-retour sont distingués. L’audit s’appuie sur les facteurs détenus. Les durées individuelles sont en nanosecondes dans les exports. Le budget de 250 ms est évalué après chaque opération et le délai de 30 s supervise le processus du lot.
+
+Les répétitions suivent le même protocole mais les scénarios sélectionnent les premiers différemment. Le coût de sélection, les valeurs des premiers et la charge de la machine influencent le chronométrage. Les phases et l’aller-retour d’un même lot sont corrélés. La collecte n’isole pas un effet causal de la seule distance et n’estime aucune durée d’attaque. [Protocole](../data/results/sprint_9_spacing/metadata.json) · [Résumé par taille](../data/results/sprint_9_spacing/summary.csv)
+
+## Verdicts et supervision · Sprint 13
+
+L’état d’exécution décrit la fin du calcul, l’interruption ou l’erreur. Les contrôles mathématiques indiquent séparément la validité du calcul, la liste des diviseurs confirmés, le produit des facteurs proposés, leur primalité et l’éventuelle absence de facteur commun. Un produit correct peut contenir un facteur composite. Un PGCD égal à 1 est un résultat correct sur des entiers premiers entre eux. Les témoins saisis et les facteurs connus servent à la vérification arithmétique. Pour une clé RSA connue, le contrôle de l’inversion utilise l’exposant fourni ou détenu par le catalogue.
+
+Une interruption par plafond peut conserver les étapes déjà produites. Une expiration temporelle ne fournit aucun verdict définitif. Sous Windows, un relais attend son rattachement à un Job Object avant de lancer le calcul. La fermeture du Job Object termine son arbre, et un échec d’association empêche le lancement du calcul. Sous Linux, le superviseur arrête le groupe de processus à la sortie ou au délai. Compose active init qui récupère les descendants orphelins terminés. Un processus qui quitte délibérément le groupe sous Linux échappe à cette garantie. Le mécanisme encadre des commandes locales de confiance.
+
+Le délai couvre l’attente de la commande et de ses flux après le lancement et le rattachement. La durée mesurée inclut aussi le démarrage, le confinement et le nettoyage. Les transactions SQLite non validées reviennent à l’état commité lors d’un arrêt. Des écritures déjà validées restent acquises. Les tests arrêtent un descendant réel et rouvrent une base ayant subi une interruption de transaction. Le test existant préserve l’export précédent lorsqu’un délai survient avant la publication. REC-08 reste ouvert pour la charge de cryptanalyse définie par la recette. [Tests de processus](../tests/test_process_tree.py) · [Job Objects](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects) · [Python subprocess](https://docs.python.org/3.12/library/subprocess.html)

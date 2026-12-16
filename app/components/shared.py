@@ -12,6 +12,7 @@ from src.reporting.exporter import json_text
 SCENARIOS = {
     Scenario.SMALL_MODULUS: "Petit module",
     Scenario.CLOSE_PRIMES: "Premiers proches",
+    Scenario.FAR_PRIMES: "Premiers éloignés",
     Scenario.SHARED_PRIME: "Premier réutilisé",
     Scenario.SECURE_REFERENCE: "Référence OAEP",
 }
@@ -62,11 +63,16 @@ def display_table(data: pd.DataFrame) -> None:
     )
 
 
-def public_key_panel(public: RSAPublicKey, name: str) -> None:
+def public_key_panel(
+    public: RSAPublicKey,
+    name: str,
+    *,
+    metadata: dict[str, str] | None = None,
+) -> None:
     st.code(f"n = {public.modulus}\ne = {public.exponent}", language=None, wrap_lines=True)
     st.download_button(
         "Télécharger la clé publique",
-        json_text(public.as_dict()),
+        json_text({**public.as_dict(), **(metadata or {})}),
         f"{name}.json",
         mime="application/json",
         key=f"download_{name}",

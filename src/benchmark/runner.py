@@ -13,6 +13,8 @@ from src.rsa.keygen import GenerationLimit, generate_reference, generate_toy
 from src.rsa.validation import audit_generated
 
 MESSAGE = "RSA-X — essai"
+DEFAULT_SCENARIOS = (Scenario.SMALL_MODULUS, Scenario.CLOSE_PRIMES, Scenario.SHARED_PRIME)
+SPACING_SCENARIOS = (Scenario.CLOSE_PRIMES, Scenario.FAR_PRIMES)
 
 
 def _measure[T](action: Callable[[], T]) -> tuple[T | None, int]:
@@ -83,6 +85,7 @@ def run_benchmark(
     config: ExperimentConfig,
     *,
     split_crypto: bool = False,
+    compare_spacing: bool = False,
 ) -> list[BenchmarkResult]:
     """Conserve le format historique pour les appelants qui ne demandent pas le détail."""
     if type(config.trials) is not int or not 1 <= config.trials <= MAX_TRIALS:
@@ -94,7 +97,7 @@ def run_benchmark(
 
     rng = Random(config.seed)
     rows: list[BenchmarkResult] = []
-    for scenario in (Scenario.SMALL_MODULUS, Scenario.CLOSE_PRIMES, Scenario.SHARED_PRIME):
+    for scenario in SPACING_SCENARIOS if compare_spacing else DEFAULT_SCENARIOS:
         for bits in TOY_BITS:
             for trial in range(1, config.trials + 1):
                 identifier = f"{scenario}-{bits}-{trial:02}"
@@ -122,6 +125,7 @@ def run_benchmark(
                     and report.undersized
                     and report.repeated_prime == (scenario is Scenario.SHARED_PRIME)
                     and (scenario is not Scenario.CLOSE_PRIMES or report.close_primes)
+                    and (scenario is not Scenario.FAR_PRIMES or not report.close_primes)
                     for report in audits
                 )
                 rows.append(
@@ -156,7 +160,7 @@ def run_benchmark(
                     for operation, duration, matched in measurements
                 )
 
-    if config.include_reference:
+    if config.include_reference and not compare_spacing:
         scenario = Scenario.SECURE_REFERENCE
         for trial in range(1, config.trials + 1):
             identifier = f"{scenario}-{REFERENCE_BITS}-{trial:02}"

@@ -2,7 +2,10 @@
 
 import streamlit as st
 
+from app.components.lab_session import lab_store
 from app.components.shared import display_table, get_results, get_validation
+from app.components.workflow_panel import render_workflow
+from src.config import ROOT
 
 
 def render_home() -> None:
@@ -15,7 +18,7 @@ def render_home() -> None:
         </section>
         """)
     st.caption(
-        "Synthèse des expériences automatisées · génération, audit, chiffrement et déchiffrement."
+        "Synthèse des expériences automatisées archivées RSA · génération, audit, chiffrement et déchiffrement."
     )
     data = get_results()
     operations, observations, success = st.columns(3)
@@ -36,7 +39,13 @@ def render_home() -> None:
     blocked.metric("Critères bloqués", acceptance.get("BLOCKED", "—"))
     if validation:
         st.caption("Tests et critères issus de la dernière recette locale publiée.")
-    st.subheader("Dernières mesures")
+    searches = get_results("classroom_search/benchmark.json")
+    if not searches.empty:
+        st.caption(
+            f"Nouvelle collecte classique : {len(searches)} recherches et contrôles. "
+            "Retrouvez leurs résultats et les observations locales dans Mesures."
+        )
+    st.subheader("Dernières mesures RSA archivées")
     if data.empty:
         st.info("Le jeu de mesures public est absent. Générez-le avec le script de benchmark.")
     else:
@@ -44,18 +53,33 @@ def render_home() -> None:
     st.subheader("Parcours du laboratoire")
     first, second, third = st.columns(3)
     with first:
-        st.page_link("pages/01_RSA_Generator.py", label="Générer une clé", icon=":material/key:")
+        st.page_link(
+            ROOT / "app/pages/01_RSA_Generator.py", label="Générer une clé", icon=":material/key:"
+        )
         st.caption("Examinez n et e, puis testez un aller-retour.")
     with second:
         st.page_link(
-            "pages/02_Attack_Center.py",
-            label="Contrôler la génération",
+            ROOT / "app/pages/02_Attack_Center.py",
+            label="Auditer et rechercher les facteurs",
             icon=":material/verified_user:",
         )
-        st.caption("Vérifiez la taille et les propriétés des facteurs connus.")
+        st.caption(
+            "Contrôlez les paramètres ; lancez une recherche sur une clé de cours de 16 ou 24 bits."
+        )
     with third:
         st.page_link(
-            "pages/04_Benchmark.py", label="Explorer les mesures", icon=":material/monitoring:"
+            ROOT / "app/pages/04_Benchmark.py",
+            label="Explorer les mesures",
+            icon=":material/monitoring:",
         )
         st.caption("Filtrez les résultats par scénario, opération et taille.")
+    store = lab_store()
+    keys = store.list_keys()
+    current = st.session_state.get("lab_selected")
+    active = next((key for key in keys if key.id == current), None)
+    if active is None:
+        active = next((key for key in keys if key.uuid == store.active()), None)
+    if active is not None:
+        st.caption(f"Catalogue local : {len(keys)} clés sauvegardées.")
+        render_workflow(active)
     st.caption("Alaaeddine Khassali · Reda Chouikh · Mohamed Wadi")

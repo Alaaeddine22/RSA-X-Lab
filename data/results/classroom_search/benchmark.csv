@@ -1,0 +1,73 @@
+bits,scenario,method,trial,elapsed_ns,iterations,success,status,expected_factor,validation_correct,prime_distance
+16,CLOSE_PRIMES,Division d’essai · recherche,1,19810,105,True,COMPLETED,True,True,12
+16,CLOSE_PRIMES,Fermat · recherche,1,5032,1,True,COMPLETED,True,True,12
+16,FAR_PRIMES,Division d’essai · recherche,1,6442,68,True,COMPLETED,True,True,114
+16,FAR_PRIMES,Fermat · recherche,1,5226,9,True,COMPLETED,True,True,114
+16,SHARED_PRIME,PGCD · lot pédagogique,1,4050,8,True,COMPLETED,True,True,
+16,COPRIME_CONTROL,PGCD · lot pédagogique,1,2258,14,False,COMPLETED,False,True,
+16,CLOSE_PRIMES,Division d’essai · recherche,2,6609,111,True,COMPLETED,True,True,4
+16,CLOSE_PRIMES,Fermat · recherche,2,2594,1,True,COMPLETED,True,True,4
+16,FAR_PRIMES,Division d’essai · recherche,2,5865,95,True,COMPLETED,True,True,42
+16,FAR_PRIMES,Fermat · recherche,2,2805,2,True,COMPLETED,True,True,42
+16,SHARED_PRIME,PGCD · lot pédagogique,2,2996,4,True,COMPLETED,True,True,
+16,COPRIME_CONTROL,PGCD · lot pédagogique,2,1249,7,False,COMPLETED,False,True,
+16,CLOSE_PRIMES,Division d’essai · recherche,3,6180,105,True,COMPLETED,True,True,12
+16,CLOSE_PRIMES,Fermat · recherche,3,2233,1,True,COMPLETED,True,True,12
+16,FAR_PRIMES,Division d’essai · recherche,3,5371,83,True,COMPLETED,True,True,84
+16,FAR_PRIMES,Fermat · recherche,3,3852,5,True,COMPLETED,True,True,84
+16,SHARED_PRIME,PGCD · lot pédagogique,3,3013,6,True,COMPLETED,True,True,
+16,COPRIME_CONTROL,PGCD · lot pédagogique,3,1100,8,False,COMPLETED,False,True,
+16,CLOSE_PRIMES,Division d’essai · recherche,4,5949,105,True,COMPLETED,True,True,12
+16,CLOSE_PRIMES,Fermat · recherche,4,4007,1,True,COMPLETED,True,True,12
+16,FAR_PRIMES,Division d’essai · recherche,4,6213,96,True,COMPLETED,True,True,58
+16,FAR_PRIMES,Fermat · recherche,4,2820,2,True,COMPLETED,True,True,58
+16,SHARED_PRIME,PGCD · lot pédagogique,4,2763,4,True,COMPLETED,True,True,
+16,COPRIME_CONTROL,PGCD · lot pédagogique,4,1365,11,False,COMPLETED,False,True,
+16,CLOSE_PRIMES,Division d’essai · recherche,5,5951,99,True,COMPLETED,True,True,12
+16,CLOSE_PRIMES,Fermat · recherche,5,3009,1,True,COMPLETED,True,True,12
+16,FAR_PRIMES,Division d’essai · recherche,5,5417,83,True,COMPLETED,True,True,74
+16,FAR_PRIMES,Fermat · recherche,5,3239,4,True,COMPLETED,True,True,74
+16,SHARED_PRIME,PGCD · lot pédagogique,5,2537,5,True,COMPLETED,True,True,
+16,COPRIME_CONTROL,PGCD · lot pédagogique,5,939,6,False,COMPLETED,False,True,
+16,CLOSE_PRIMES,Division d’essai · recherche,6,5781,105,True,COMPLETED,True,True,12
+16,CLOSE_PRIMES,Fermat · recherche,6,2029,1,True,COMPLETED,True,True,12
+16,FAR_PRIMES,Division d’essai · recherche,6,4882,86,True,COMPLETED,True,True,78
+16,FAR_PRIMES,Fermat · recherche,6,2601,4,True,COMPLETED,True,True,78
+16,SHARED_PRIME,PGCD · lot pédagogique,6,2371,5,True,COMPLETED,True,True,
+16,COPRIME_CONTROL,PGCD · lot pédagogique,6,1235,12,False,COMPLETED,False,True,
+24,CLOSE_PRIMES,Division d’essai · recherche,1,95337,1650,True,COMPLETED,True,True,12
+24,CLOSE_PRIMES,Fermat · recherche,1,3618,1,True,COMPLETED,True,True,12
+24,FAR_PRIMES,Division d’essai · recherche,1,81264,1418,True,COMPLETED,True,True,482
+24,FAR_PRIMES,Fermat · recherche,1,4397,10,True,COMPLETED,True,True,482
+24,SHARED_PRIME,PGCD · lot pédagogique,1,3796,5,True,COMPLETED,True,True,
+24,COPRIME_CONTROL,PGCD · lot pédagogique,1,1073,7,False,COMPLETED,False,True,
+24,CLOSE_PRIMES,Division d’essai · recherche,2,102516,1803,True,COMPLETED,True,True,6
+24,CLOSE_PRIMES,Fermat · recherche,2,3356,1,True,COMPLETED,True,True,6
+24,FAR_PRIMES,Division d’essai · recherche,2,223959,1511,True,COMPLETED,True,True,1068
+24,FAR_PRIMES,Fermat · recherche,2,8936,41,True,COMPLETED,True,True,1068
+24,SHARED_PRIME,PGCD · lot pédagogique,2,3336,9,True,COMPLETED,True,True,
+24,COPRIME_CONTROL,PGCD · lot pédagogique,2,1503,17,False,COMPLETED,False,True,
+24,CLOSE_PRIMES,Division d’essai · recherche,3,161808,1716,True,COMPLETED,True,True,16
+24,CLOSE_PRIMES,Fermat · recherche,3,3600,1,True,COMPLETED,True,True,16
+24,FAR_PRIMES,Division d’essai · recherche,3,96883,1745,True,COMPLETED,True,True,522
+24,FAR_PRIMES,Fermat · recherche,3,4389,10,True,COMPLETED,True,True,522
+24,SHARED_PRIME,PGCD · lot pédagogique,3,3536,8,True,COMPLETED,True,True,
+24,COPRIME_CONTROL,PGCD · lot pédagogique,3,1311,17,False,COMPLETED,False,True,
+24,CLOSE_PRIMES,Division d’essai · recherche,4,107553,1953,True,COMPLETED,True,True,4
+24,CLOSE_PRIMES,Fermat · recherche,4,3878,1,True,COMPLETED,True,True,4
+24,FAR_PRIMES,Division d’essai · recherche,4,82451,1476,True,COMPLETED,True,True,504
+24,FAR_PRIMES,Fermat · recherche,4,4059,10,True,COMPLETED,True,True,504
+24,SHARED_PRIME,PGCD · lot pédagogique,4,3301,11,True,COMPLETED,True,True,
+24,COPRIME_CONTROL,PGCD · lot pédagogique,4,1287,18,False,COMPLETED,False,True,
+24,CLOSE_PRIMES,Division d’essai · recherche,5,176565,1845,True,COMPLETED,True,True,6
+24,CLOSE_PRIMES,Fermat · recherche,5,3419,1,True,COMPLETED,True,True,6
+24,FAR_PRIMES,Division d’essai · recherche,5,84670,1524,True,COMPLETED,True,True,978
+24,FAR_PRIMES,Fermat · recherche,5,6759,34,True,COMPLETED,True,True,978
+24,SHARED_PRIME,PGCD · lot pédagogique,5,3271,7,True,COMPLETED,True,True,
+24,COPRIME_CONTROL,PGCD · lot pédagogique,5,1411,16,False,COMPLETED,False,True,
+24,CLOSE_PRIMES,Division d’essai · recherche,6,159709,1763,True,COMPLETED,True,True,2
+24,CLOSE_PRIMES,Fermat · recherche,6,3603,1,True,COMPLETED,True,True,2
+24,FAR_PRIMES,Division d’essai · recherche,6,64023,1140,True,COMPLETED,True,True,1732
+24,FAR_PRIMES,Fermat · recherche,6,14246,122,True,COMPLETED,True,True,1732
+24,SHARED_PRIME,PGCD · lot pédagogique,6,3183,8,True,COMPLETED,True,True,
+24,COPRIME_CONTROL,PGCD · lot pédagogique,6,1432,20,False,COMPLETED,False,True,
