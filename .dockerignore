@@ -19,3 +19,12 @@ data/test_vectors/*
 data/public_keys
 data/datasets
 requirements-dev.txt
+
+# Local laboratory database and its journals
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+.storage-*.tmp

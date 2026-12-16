@@ -6,9 +6,19 @@ from plotly.graph_objects import Figure
 
 from app.components.shared import OPERATIONS, SCENARIOS
 
+INTERPRETATIONS = {
+    "Durée médiane par taille": "Chaque point résume la durée médiane d’une opération par taille et scénario.",
+    "Opérations par scénario": "Les boîtes comparent la dispersion des durées au sein de chaque scénario.",
+    "Taux de validation": "Le pourcentage rapporte les opérations validées à toutes les observations du groupe.",
+    "Distribution des durées": "Les barres comptent les observations qui tombent dans chaque intervalle de temps.",
+    "Dépassements de budget": "Les barres comptent les dépassements constatés après exécution.",
+    "Distance entre facteurs": "La distance initiale est connue par génération. L’association observée ne mesure ni une cause isolée ni le coût d’une factorisation.",
+}
+
 COLORS = ["#22C55E", "#38BDF8", "#F59E0B", "#C4B5FD", "#F472B6"]
 LABELS = {
     "ms": "Durée (ms)",
+    "count": "Nombre d’observations",
     "modulus_bits": "Taille du module (bits)",
     "scenario": "Scénario",
     "operation": "Opération",
@@ -16,6 +26,13 @@ LABELS = {
     "timeout": "Dépassements",
     "prime_distance": "Distance |p − q|",
 }
+
+
+def archive_chart_note(label: str, data: pd.DataFrame) -> str:
+    included = (
+        data.dropna(subset=["prime_distance"]) if label == "Distance entre facteurs" else data
+    )
+    return f"Source : benchmark.json · N = {len(included)} observation(s). {INTERPRETATIONS[label]}"
 
 
 def build_charts(data: pd.DataFrame) -> dict[str, Figure]:
@@ -79,6 +96,7 @@ def build_charts(data: pd.DataFrame) -> dict[str, Figure]:
             color_discrete_sequence=COLORS,
         ),
     }
+    charts["Distribution des durées"].update_yaxes(title_text="Nombre d’observations")
     if not measured.empty:
         charts["Distance entre facteurs"] = px.scatter(
             measured,

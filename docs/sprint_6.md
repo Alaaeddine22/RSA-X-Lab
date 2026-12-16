@@ -23,4 +23,4 @@ Les deux commandes Pytest demandées ont été exécutées. Ruff, le formatage R
 
 ## Soutenance
 
-Présenter les deux distances de Fermat à partir des facteurs donnés. Lancer ensuite Euclide avec un plafond d’une étape pour montrer une trace partielle. Dans Mesures, comparer la durée du calcul à celle du processus et afficher les résultats historiques séparément. Terminer par les critères ouverts. [Script vidéo](demo_video.md) · [Audit final](FINAL_AUDIT.md) · [Tableau de recette](ACCEPTANCE_REPORT.md)
+Présenter les deux distances de Fermat à partir des facteurs donnés. Lancer ensuite Euclide avec un plafond d’une étape pour montrer une trace partielle. Dans Mesures, comparer la durée du calcul à celle du processus et afficher les résultats historiques séparément. Terminer par les critères ouverts. [Audit final](FINAL_AUDIT.md) · [Tableau de recette](ACCEPTANCE_REPORT.md)

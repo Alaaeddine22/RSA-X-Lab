@@ -1,4 +1,7 @@
 .venv/
+venv/
+__pypackages__/
+*.py[cod]
 __pycache__/
 .pytest_cache/
 .ruff_cache/
@@ -10,18 +13,41 @@ build/
 *.egg-info/
 .ipynb_checkpoints/
 .env
+.env.*
+!/.env.example
+secrets.toml
 *.pem
 *.key
 *.pfx
 *.p12
-docs/report/*.aux
-docs/report/*.log
-docs/report/*.nav
-docs/report/*.out
-docs/report/*.snm
-docs/report/*.toc
+*.ppk
+*.priv
+*.pkcs8
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
 
-/.env.*
-!/.env.example
+# Local academic deliverables and delivery instructions
 /docs/report/
+/docs/presentation/
 /docs/demo_video.md
+/CODEX_FINAL_RUN_PROMPT.txt
+*.pdf
+*.tex
+*.ppt
+*.pptx
+*.pptm
+*.pps
+*.ppsx
+*.odp
+*.docx
+
+# Local laboratory database and its journals
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+.storage-*.tmp

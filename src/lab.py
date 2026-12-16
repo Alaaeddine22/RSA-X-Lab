@@ -4,6 +4,7 @@ import json
 import sys
 from dataclasses import dataclass
 
+from src.arithmetic import ArithmeticChecks
 from src.execution import ExecutionStatus, run_process
 from src.lessons import Lesson, LessonTrace, validate_lesson
 
@@ -39,6 +40,7 @@ def run_demo(lesson: Lesson, *, deadline_ms: int, iteration_limit: int) -> DemoR
             payload["duration_ns"],
             ExecutionStatus(payload["status"]),
             payload["valid"],
+            ArithmeticChecks(**payload["checks"]) if payload.get("checks") is not None else None,
         )
     except (ValueError, KeyError, TypeError):
         return DemoResult(

@@ -11,14 +11,15 @@ from importlib.metadata import version
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from src.benchmark.runner import run_benchmark
+from src.benchmark.runner import SPACING_SCENARIOS, run_benchmark
 from src.benchmark.statistics import Summary, summarize
-from src.config import MAX_GENERATION_ATTEMPTS, RESULTS, TOY_BITS
+from src.config import CLOSE_DISTANCE, MAX_GENERATION_ATTEMPTS, RESULTS, TOY_BITS
 from src.execution import ExecutionStatus, run_process
 from src.models import ExperimentConfig
 from src.reporting.exporter import BENCHMARK_COLUMNS, csv_text, json_text, write_text
 
 RESULT_FILES = ("benchmark.csv", "benchmark.json", "summary.csv", "metadata.json")
+SPACING_DIRECTORY = RESULTS / "sprint_9_spacing"
 
 
 def _supervised_export(args: argparse.Namespace) -> None:
@@ -41,6 +42,8 @@ def _supervised_export(args: argparse.Namespace) -> None:
         )
         if args.sans_reference:
             command += ("--sans-reference",)
+        if args.compare_spacing:
+            command += ("--compare-spacing",)
         result = run_process(command, deadline_ms=args.deadline_ms)
         if result.status is not ExecutionStatus.COMPLETED:
             raise ValueError(result.error)
@@ -62,14 +65,23 @@ def main() -> None:
     parser.add_argument(
         "--deadline-ms", type=int, help="Délai d’arrêt du processus pour le lot complet."
     )
-    parser.add_argument("--output", type=Path, default=RESULTS)
+    parser.add_argument(
+        "--compare-spacing",
+        action="store_true",
+        help="Comparer des clés à premiers proches et éloignés dans une collecte séparée.",
+    )
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    config = ExperimentConfig(args.trials, args.seed, not args.sans_reference, args.budget_ms)
+    if args.output is None:
+        args.output = SPACING_DIRECTORY if args.compare_spacing else RESULTS
+    config = ExperimentConfig(
+        args.trials, args.seed, not (args.sans_reference or args.compare_spacing), args.budget_ms
+    )
     try:
         if args.deadline_ms is not None:
             _supervised_export(args)
             return
-        rows = run_benchmark(config, split_crypto=True)
+        rows = run_benchmark(config, split_crypto=True, compare_spacing=args.compare_spacing)
     except ValueError as error:
         parser.error(str(error))
     records = [asdict(row) for row in rows]
@@ -93,6 +105,12 @@ def main() -> None:
         "budget_semantics": "checked_after_completion",
         "cryptanalysis_runs": 0,
     }
+    if args.compare_spacing:
+        metadata.update(
+            scenarios=[scenario.value for scenario in SPACING_SCENARIOS],
+            close_distance=CLOSE_DISTANCE,
+            dataset="sprint_9_spacing",
+        )
     write_text(args.output / "benchmark.csv", csv_text(records, BENCHMARK_COLUMNS))
     write_text(args.output / "benchmark.json", json_text(records))
     write_text(args.output / "summary.csv", csv_text(stats, tuple(Summary.__dataclass_fields__)))

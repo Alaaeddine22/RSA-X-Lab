@@ -2,14 +2,21 @@
 
 import streamlit as st
 
+from app.components.blind_challenge import render_blind_challenge
+from app.components.classroom_challenge import render_classroom_challenge
 from app.components.exercises import render_exercises
+from app.components.factor_challenge import render_factor_challenge
+from app.components.scientific_challenge import render_scientific_challenge
 from src.challenge.generator import new_challenge
 from src.challenge.validator import validate_answer
 from src.rsa.keygen import GenerationLimit
 
 st.title("Défi RSA")
 st.caption("Démonstration pédagogique · exercice modulaire généré et corrigé automatiquement.")
-st.info("Le défi de récupération d’une clé privée est indisponible.")
+st.info(
+    "Défi officiel de l’enseignant · en attente de l’énoncé, des données inédites et du barème. "
+    "L’évaluation officielle reste indisponible. Les exercices suivants comptent pour l’entraînement."
+)
 st.write("Calculez le chiffré entier à partir du message et de la clé publique.")
 if st.button("Nouveau défi", type="primary"):
     try:
@@ -20,6 +27,10 @@ if st.button("Nouveau défi", type="primary"):
         st.error(str(error))
 if "challenge" not in st.session_state:
     render_exercises()
+    render_classroom_challenge()
+    render_scientific_challenge()
+    render_factor_challenge()
+    render_blind_challenge()
     st.stop()
 challenge = st.session_state["challenge"]
 st.code(
@@ -41,3 +52,9 @@ if st.session_state.get("challenge_revealed"):
     st.code(f"C = {challenge.expected_ciphertext}", language=None)
 
 render_exercises()
+render_classroom_challenge()
+render_scientific_challenge()
+
+render_factor_challenge()
+
+render_blind_challenge()

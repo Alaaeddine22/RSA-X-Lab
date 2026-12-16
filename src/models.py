@@ -7,6 +7,7 @@ from enum import StrEnum
 class Scenario(StrEnum):
     SMALL_MODULUS = "SMALL_MODULUS"
     CLOSE_PRIMES = "CLOSE_PRIMES"
+    FAR_PRIMES = "FAR_PRIMES"
     SHARED_PRIME = "SHARED_PRIME"
     SECURE_REFERENCE = "SECURE_REFERENCE"
 

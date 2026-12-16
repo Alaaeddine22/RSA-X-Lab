@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## Livraison finale · 16 décembre 2026
+
+- Catalogue SQLite persistant, recherche supervisée sur les clés de 16 et 24 bits, validation RSA indépendante et exports publics CSV et JSON.
+- Défi inédit de cours à scénario masqué et laboratoire quantique modulaire Aer sur les exemples 15 et 21.
+- Délai par défaut des démonstrations porté à 5 000 ms. Recette Windows avec 192 tests réussis, 94,43 % de couverture avec branches, Docker `healthy` et huit vues contrôlées dans Edge. [Validation](docs/FINAL_VALIDATION.md)
+
 ## 0.9.0 · 9 décembre 2026
 
 - Intégration des Sprints 0 à 6 et préparation de la version intermédiaire.

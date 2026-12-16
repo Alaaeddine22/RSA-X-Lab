@@ -1,0 +1,11 @@
+{
+  "seed": 445109,
+  "trials_per_cell": 6,
+  "observations": 72,
+  "bits": [
+    16,
+    24
+  ],
+  "timing": "perf_counter_ns, calcul et validation des facteurs, sans processus",
+  "scope": "clés synthétiques générées localement"
+}
